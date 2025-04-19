@@ -1,0 +1,12 @@
+<p>catalog works!</p>
+
+<div>
+    <ul class="products">
+        <li class="product_item" *ngFor="let _product of getAvailableProducts()">
+            <app-product-details
+                [product]="_product"
+                (addToCart)="addToCart($event)"
+                ></app-product-details>
+        </li>
+    </ul>
+</div>
