@@ -1,12 +1,21 @@
-<p>catalog works!</p>
-
-<div>
-    <ul class="products">
-        <li class="product_item" *ngFor="let _product of getAvailableProducts()">
-            <app-product-details
-                [product]="_product"
-                (addToCart)="addToCart($event)"
-                ></app-product-details>
-        </li>
-    </ul>
-</div>
+<div class="catalog">
+    <h2>Product Catalog</h2>
+    <div class="product-list">
+      <div *ngFor="let item of inventoryItems" 
+           class="product-item" 
+           [ngClass]="getQuantityClass(item.quantity)">
+        <h3>{{ item.itemProduct.productTitle }}</h3>
+        <p>Price: {{ item.itemProduct.prouctPrice }}</p>
+        <p>In Stock: {{ item.quantity }}</p>
+        <div class="action-buttons">
+          <button (click)="showDetails(item.itemProduct)">View Details</button>
+          <button (click)="addToCart(item)" 
+                  [disabled]="item.quantity <= 0">
+            {{ item.quantity <= 0 ? 'Out of Stock' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <app-product-details></app-product-details>

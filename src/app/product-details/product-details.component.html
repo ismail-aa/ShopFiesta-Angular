@@ -1,1 +1,13 @@
-<p>product-details works!</p>
+<div *ngIf="selectedProduct" class="product-details">
+    <h2>Product Details</h2>
+    <div class="detail-item">
+      <strong>ID:</strong> {{ selectedProduct?.productID}}
+    </div>
+    <div class="detail-item">
+      <strong>Title:</strong> {{ selectedProduct?.productTitle }}
+    </div>
+    <div class="detail-item">
+      <strong>Price:</strong> {{ selectedProduct?.prouctPrice }}
+    </div>
+    <button (click)="selectedProduct = null">Close</button>
+  </div>
