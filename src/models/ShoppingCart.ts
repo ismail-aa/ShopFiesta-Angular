@@ -43,7 +43,7 @@ class ShoppingCart {
     }
 }
 
-
+/*
 let productOne = new Product("REFAZER")
 productOne.productTitle = "Tablette SAM 12 Pouce"
 productOne.prouctPrice = "2334 DH"
@@ -89,4 +89,4 @@ shoppingCart.removeItem(shoppingCartItemFive)
 
 console.log(".....After supression......")
 
-console.log(shoppingCart.getItems())
+console.log(shoppingCart.getItems())*/

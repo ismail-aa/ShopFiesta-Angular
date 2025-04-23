@@ -1,21 +1,31 @@
-<div class="catalog">
-    <h2>Product Catalog</h2>
-    <div class="product-list">
-      <div *ngFor="let item of inventoryItems" 
-           class="product-item" 
-           [ngClass]="getQuantityClass(item.quantity)">
-        <h3>{{ item.itemProduct.productTitle }}</h3>
-        <p>Price: {{ item.itemProduct.prouctPrice }}</p>
-        <p>In Stock: {{ item.quantity }}</p>
-        <div class="action-buttons">
-          <button (click)="showDetails(item.itemProduct)">View Details</button>
-          <button (click)="addToCart(item)" 
-                  [disabled]="item.quantity <= 0">
-            {{ item.quantity <= 0 ? 'Out of Stock' : 'Add to Cart' }}
-          </button>
-        </div>
+<div class="catalog-container">
+  <h2>Product Catalog</h2>
+  
+  <div class="product-grid">
+    <div *ngFor="let product of filteredProducts" 
+         class="product-card"
+         [class.low-stock]="product.productQuantity < 10">
+      <div class="product-image">
+        <img [src]="product.image" alt="{{ product.productTitle }} image" />
+      </div>
+      <h3>{{ product.productTitle }}</h3>
+      <p class="price">{{ product.prouctPrice }}</p>
+      <p class="category">{{ product.productCategory }}</p>
+      <p class="quantity" [class.low]="product.productQuantity < 10">
+        Available: {{ product.productQuantity }}
+      </p>
+      <div class="product-actions">
+        <button (click)="selectProduct(product)">
+          {{ selectedProduct === product ? 'Close' : 'Details' }}
+        </button>
+        <button (click)="addToCart(product)">Add to Cart</button>
       </div>
     </div>
   </div>
-  
-  <app-product-details></app-product-details>
+
+  <app-product-details *ngIf="selectedProduct" 
+                      [product]="selectedProduct"
+                      (buy)="addToCart($event)"
+                      (close)="selectedProduct = null">
+  </app-product-details>
+</div>

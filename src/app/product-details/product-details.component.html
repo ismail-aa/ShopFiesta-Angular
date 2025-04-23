@@ -1,13 +1,34 @@
-<div *ngIf="selectedProduct" class="product-details">
-    <h2>Product Details</h2>
-    <div class="detail-item">
-      <strong>ID:</strong> {{ selectedProduct?.productID}}
-    </div>
-    <div class="detail-item">
-      <strong>Title:</strong> {{ selectedProduct?.productTitle }}
-    </div>
-    <div class="detail-item">
-      <strong>Price:</strong> {{ selectedProduct?.prouctPrice }}
-    </div>
-    <button (click)="selectedProduct = null">Close</button>
+<div class="product-details">
+  <button class="close-btn" (click)="onClose()" aria-label="Close">
+    ×
+  </button>
+  
+  <div class="image-container">
+    <img [src]="product.image" alt="{{ product.productTitle }} image" />
   </div>
+  
+  <h2>{{ product.productTitle }}</h2>
+  
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="label">Product ID:</span>
+      <span class="value">{{ product.productID }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Price:</span>
+      <span class="value price">{{ product.prouctPrice }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Category:</span>
+      <span class="value">{{ product.productCategory }}</span>
+    </div>
+    <div class="detail-item" [class.low-stock]="product.productQuantity < 10">
+      <span class="label">Available:</span>
+      <span class="value">{{ product.productQuantity }}</span>
+    </div>
+  </div>
+  
+  <button class="buy-btn" (click)="onBuy()" [disabled]="isOutOfStock">
+    {{ isOutOfStock ? 'Out of Stock' : 'Buy Now' }}
+  </button>
+</div>

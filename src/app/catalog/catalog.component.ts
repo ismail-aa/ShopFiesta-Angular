@@ -13,55 +13,31 @@ import { ProductDetailsComponent } from "../product-details/product-details.comp
   styleUrls: ['./catalog.component.css']
 })
 export class CatalogComponent {
-  inventoryItems: ShoppingCartItem[] = [
-    new ShoppingCartItem(
-      this.createProduct('P001', 'Tablette SAM 12 Pouce', '2334 DH'),
-      15 // Initial stock
-    ),
-    new ShoppingCartItem(
-      this.createProduct('P002', 'IPHONE 14 PRO', '13000 DH'),
-      5 // Initial stock
-    ),
-    new ShoppingCartItem(
-      this.createProduct('P003', 'SMART TV 42 P', '4000 DH'),
-      20 // Initial stock
-    ),
-    new ShoppingCartItem(
-      this.createProduct('P004', 'Laptop Dell XPS', '9000 DH'),
-      8 // Initial stock
-    ),
-    new ShoppingCartItem(
-      this.createProduct('P005', 'Wireless Headphones', '500 DH'),
-      0 // Out of stock
-    )
-  ].filter(item => item.quantity > 0); // Filter out out-of-stock items
+  products: Product[] = [
+    new Product(1, "Tablette SAM 12 Pouce", "2334 DHS", "Tablette", 15,"assets/images/tablet.jpg"),
+    new Product(2, "IPHONE 14 PRO", "13000 DHS", "Iphone" , 5,"assets/images/iphone.jpg"),
+    new Product(3, "SMART TV 42 P", "4000 DHS", "TV" , 20,"assets/images/tv.jpg"),
+    new Product(4, "Laptop Dell XPS", "9000 DHS", "Laptop" , 5,"assets/images/laptop.jpg"),
+    new Product(5, "Wireless Headphones", "500 DHS", "Headphones" , 0,"assets/images/screen.jpg"),
+  ]
 
-  constructor(private cartService: CartService) { }
+  selectedProduct: Product | null = null;
 
-  private createProduct(id: string, title: string, price: string): Product {
-    const product = new Product(id);
-    product.productTitle = title;
-    product.prouctPrice = price; // Fixed typo from prouctPrice
-    return product;
+  constructor(private cartService: CartService) {}
+
+  selectProduct(product: Product): void {
+    this.selectedProduct = product;
   }
 
-  getQuantityClass(quantity: number): string {
-    return quantity < 10 ? 'low-stock' : 'in-stock';
-  }
-
-  showDetails(product: Product): void {
-    this.cartService.selectProduct(product);
-  }
-
-  addToCart(item: ShoppingCartItem): void {
-    console.log('Adding to cart:', item.itemProduct); // Debug log
-    this.cartService.addItem(item.itemProduct, 1);
-    
-    // Optional: Show visual feedback
-    const button = event?.target as HTMLButtonElement;
-    if (button) {
-      button.textContent = 'Added!';
-      setTimeout(() => button.textContent = 'Add to Cart', 1000);
+  addToCart(product: Product): void {
+    this.cartService.addToCart(product);
+    if (this.selectedProduct?.productID === product.productID) {
+      this.selectedProduct = null;
     }
   }
+
+  get filteredProducts(): Product[] {
+    return this.products.filter(product => product.productQuantity > 0);
+  }
+
 }

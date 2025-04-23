@@ -1,4 +1,14 @@
 export class Product {
+
+    //added the product id,the category and the quantity + the new constructor
+    private _productID!: number;
+    public get productID(): number {
+        return this._productID;
+    }
+    public set productID(value: number) {
+        this._productID = value;
+    }
+
     private _productTitle!: String;
     public get productTitle(): String {
         return this._productTitle;
@@ -14,15 +24,45 @@ export class Product {
         this._prouctPrice = value;
     }
 
-
-    constructor(readonly productID: String){
-
+    private _productCategory!: String;
+    public get productCategory(): String {
+        return this._productCategory;
     }
+    public set productCategory(value: String) {
+        this._productCategory = value;
+    }
+
+    private _productQuantity!: number;
+    public get productQuantity(): number {
+        return this._productQuantity;
+    }
+    public set productQuantity(value: number) {
+        this._productQuantity = value;
+    }
+
+    private imageUrl!: String;
+    public get image(): String {
+        return this.imageUrl;
+    }
+    public set image(value: String) {
+        this.imageUrl = value;
+    }
+
+    printProduct(): String {
+        return "Title: " + this.productTitle + ", Price: " + this.prouctPrice + ", Category: " + this.productCategory + ", Quantity: " + this.productQuantity;
+    }
+
+    constructor(productID: number, productTitle: String, prouctPrice: String, productCategory: String, productQuantity: number, imageUrl: String) {
+        this._productID = productID;
+        this._productTitle = productTitle;
+        this._prouctPrice = prouctPrice;
+        this._productCategory = productCategory;
+        this._productQuantity = productQuantity;
+        this.imageUrl = imageUrl;
+    }
+    // constructor(productID: number, productTitle: String, prouctPrice: String, productCategory: String) {
 
     
-    public printProduct(): String{
-        return "productID:" +this.productID +", productTitle: "+this.productTitle + ", prouctPrice: " + this.prouctPrice
-    }
 }
 
 //let product = new Product("REFAZER")

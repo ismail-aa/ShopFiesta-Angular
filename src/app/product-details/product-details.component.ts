@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CartService } from '../cart.service';
 import { Product } from '../../models/Product';
 import { CommonModule } from '@angular/common';
@@ -11,13 +11,29 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./product-details.component.css']
 })
 export class ProductDetailsComponent implements OnInit {
-  selectedProduct: Product | null = null;
-
-  constructor(private cartService: CartService) { }
-
   ngOnInit(): void {
-    this.cartService.productSelected$.subscribe(product => {
-      this.selectedProduct = product;
-    });
+    // Any initialization logic can go here
+  }
+  
+  @Input() product!: Product;
+  @Output() buy = new EventEmitter<Product>();
+  @Output() close = new EventEmitter<void>();
+
+  constructor(private cartService: CartService) {}
+
+  onBuy(): void {
+    if (!this.isOutOfStock) {
+      this.cartService.addToCart(this.product);
+      this.buy.emit(this.product);
+      this.onClose();
+    }
+  }
+
+  onClose(): void {
+    this.close.emit();
+  }
+
+  get isOutOfStock(): boolean {
+    return this.product.productQuantity <= 0;
   }
 }

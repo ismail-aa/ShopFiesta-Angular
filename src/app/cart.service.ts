@@ -7,45 +7,49 @@ import { Subject } from 'rxjs';
   providedIn: 'root'
 })
 export class CartService {
-  private cartItems: ShoppingCartItem[] = [];
-  private productSelectedSource = new Subject<Product>();
   
-  // Observable for product selection
-  productSelected$ = this.productSelectedSource.asObservable();
+  private cartItems: Product[] = [];
 
-  constructor() { }
+  addToCart(product: Product): void {
 
-  addItem(product: Product, quantity: number = 1): void {
-    console.log('Service received:', product); // Debug log
-    const existingItem = this.cartItems.find(item => 
-      item.itemProduct.productID === product.productID);
+    const existingItem = this.cartItems.find(item => item.productID === product.productID);
     
     if (existingItem) {
-      existingItem.quantity += quantity;
+      existingItem.productQuantity += 1;
     } else {
-      this.cartItems.push(new ShoppingCartItem(product, quantity));
+      const productCopy = new Product(
+        product.productID,
+        product.productTitle,
+        product.prouctPrice,
+        product.productCategory,
+        1, // Start with quantity 1 in cart
+        product.image
+      );
+      this.cartItems.push(productCopy);
     }
   }
 
-  removeItem(product: Product, quantity: number = 1): void {
-    const existingItem = this.cartItems.find(item => 
-      item.itemProduct.productID === product.productID);
-    
-    if (existingItem) {
-      existingItem.quantity -= quantity;
-      if (existingItem.quantity <= 0) {
-        this.cartItems = this.cartItems.filter(item => 
-          item.itemProduct.productID !== product.productID);
-      }
-    }
+  removeFromCart(productId: number): void {
+    this.cartItems = this.cartItems.filter(item => item.productID !== productId);
   }
 
-  getItems(): ShoppingCartItem[] {
-    return this.cartItems;
+  getCartItems(): Product[] {
+    return [...this.cartItems]; // Return a copy of the array
   }
 
-  // Method to emit when a product is selected for details
-  selectProduct(product: Product): void {
-    this.productSelectedSource.next(product);
+  getCartCount(): number {
+    return this.cartItems.reduce((total, item) => total + item.productQuantity, 0);
+  }
+
+  clearCart(): void {
+    this.cartItems = [];
+  }
+
+  getTotalPrice(): string {
+    const total = this.cartItems.reduce((sum, item) => {
+      const price = parseFloat(item.prouctPrice.replace(' DH', '').trim());
+      return sum + (price * item.productQuantity);
+    }, 0);
+    return `${total.toFixed(2)} DH`;
   }
 }
