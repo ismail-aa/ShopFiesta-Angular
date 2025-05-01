@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../models/Product';
 import { ShoppingCartItem } from '../models/ShoppingCartItem';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -9,8 +10,22 @@ import { Subject } from 'rxjs';
 export class CartService {
   
   private cartItems: Product[] = [];
+  carts: Product[] = []
 
-  addToCart(product: Product): void {
+  constructor(private http:HttpClient) { }
+
+  getProductsList() : Observable<Product[]> {
+    return this.http.get<Product[]>("$(this.baseUrl)/products");
+  }
+
+  addToCart(product: Product){
+    this.carts.push(product)
+    this.http.post('api/cart', this.carts).subscribe(() => {
+      console.log("Product :" + product.productTitle + " added to cart successfully!");
+    })
+  }
+
+  /*addToCart(product: Product): void {
 
     const existingItem = this.cartItems.find(item => item.productID === product.productID);
     
@@ -27,9 +42,9 @@ export class CartService {
       );
       this.cartItems.push(productCopy);
     }
-  }
+  }*/
 
-  removeFromCart(productId: number): void {
+  removeFromCart(productId: String): void {
     this.cartItems = this.cartItems.filter(item => item.productID !== productId);
   }
 
