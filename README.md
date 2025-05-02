@@ -1,59 +1,30 @@
-# TP2Angular
+# TP-Angular-AalaouiIsmail
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.4.
 
-## Development server
 
-To start a local development server, run:
+## Product List And Display
 
-```bash
-ng serve
-```
+There are 5 products in the code. However, because one of the products have a quantity of 0, it is not displayed
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+![image](https://github.com/user-attachments/assets/bba26603-f2a6-4a9e-81a4-348561ffda32)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-```bash
-ng generate component component-name
-```
+## Displaying The Product's Details Example
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The product is displayed correctly and it can be either closed or switched with the display of another product
 
-```bash
-ng generate --help
-```
 
-## Building
+![image](https://github.com/user-attachments/assets/943893ee-69b4-4556-8979-a1dfba90d8da)
 
-To build the project run:
 
-```bash
-ng build
-```
+## Notes :
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+there are a few branches and tags :
 
-## Running unit tests
+- dev : has the tags v0.0.1 (the code from the class which was faulty) and the tag v0.1,which was a slight improvement but didn't have the service and the required tools
+- prod : the final code of the project and it's ready to deploy. it has the tag v1.0
+- main : has the main code and the updated readme.md file that details this project
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

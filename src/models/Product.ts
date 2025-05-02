@@ -1,11 +1,12 @@
 export class Product {
 
     //added the product id,the category and the quantity + the new constructor
-    private _productID!: number;
-    public get productID(): number {
+    //modifying product id to match the one from the api server
+    private _productID!: String;
+    public get productID(): String {
         return this._productID;
     }
-    public set productID(value: number) {
+    public set productID(value: String) {
         this._productID = value;
     }
 
@@ -52,7 +53,7 @@ export class Product {
         return "Title: " + this.productTitle + ", Price: " + this.prouctPrice + ", Category: " + this.productCategory + ", Quantity: " + this.productQuantity;
     }
 
-    constructor(productID: number, productTitle: String, prouctPrice: String, productCategory: String, productQuantity: number, imageUrl: String) {
+    constructor(productID: String, productTitle: String, prouctPrice: String, productCategory: String, productQuantity: number, imageUrl: String) {
         this._productID = productID;
         this._productTitle = productTitle;
         this._prouctPrice = prouctPrice;

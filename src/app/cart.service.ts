@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../models/Product';
 import { ShoppingCartItem } from '../models/ShoppingCartItem';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { ProductService } from './product.service';
 
 @Injectable({
   providedIn: 'root'
@@ -9,8 +11,39 @@ import { Subject } from 'rxjs';
 export class CartService {
   
   private cartItems: Product[] = [];
+  private apiUrl = 'http://localhost:3000/api';
 
-  addToCart(product: Product): void {
+  constructor(
+    private http: HttpClient,
+    private productService: ProductService
+  ) {}
+
+  getProductsList() {
+    return this.productService.getProducts();
+  }
+
+  addToCart(product: Product) {
+    const existingItem = this.cartItems.find(item => item.productID === product.productID);
+    
+    if (existingItem) {
+      existingItem.productQuantity += 1;
+    } else {
+      // Use your original Product constructor
+      const productCopy = new Product(
+        product.productID,
+        product.productTitle,
+        product.prouctPrice,
+        product.productCategory,
+        1, // Initial quantity
+        product.image
+      );
+      this.cartItems.push(productCopy);
+    }
+    
+    return this.http.post(this.apiUrl + '/cart', this.cartItems);
+  }
+
+  /*addToCart(product: Product): void {
 
     const existingItem = this.cartItems.find(item => item.productID === product.productID);
     
@@ -27,9 +60,9 @@ export class CartService {
       );
       this.cartItems.push(productCopy);
     }
-  }
+  }*/
 
-  removeFromCart(productId: number): void {
+  removeFromCart(productId: String): void {
     this.cartItems = this.cartItems.filter(item => item.productID !== productId);
   }
 
