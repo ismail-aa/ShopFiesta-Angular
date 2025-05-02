@@ -1,92 +1,86 @@
-const express = require("express");
-const bodyParser = require("body-parser");
+const express = require('express');
 const cors = require('cors');
-
 const app = express();
-app.use(bodyParser.json());
-app.use(cors());
 
+// Enable CORS for all routes
+app.use(cors());
+// Parse JSON bodies
+app.use(express.json());
+
+// Sample product data matching your Product class structure
+const products = [
+  {
+    _productID: "TAB001",
+    _productTitle: "Tablette SAM 12 Pouce",
+    imageUrl: "assets/images/tablet.jpg",
+    _productCategory: "Tablette",
+    _prouctPrice: "2334 DHS",
+    _productQuantity: 15
+  },
+  {
+    _productID: "PHN001",
+    _productTitle: "IPHONE 14 PRO",
+    imageUrl: "assets/images/iphone.jpg",
+    _productCategory: "Iphone",
+    _prouctPrice: "13000 DHS",
+    _productQuantity: 5
+  },
+  {
+    _productID: "TV001",
+    _productTitle: "SMART TV 42 P",
+    imageUrl: "assets/images/tv.jpg",
+    _productCategory: "TV",
+    _prouctPrice: "4000 DHS",
+    _productQuantity: 20
+  },
+  {
+    _productID: "LAP001",
+    _productTitle: "Laptop Dell XPS",
+    imageUrl: "assets/images/laptop.jpg",
+    _productCategory: "Laptop",
+    _prouctPrice: "9000 DHS",
+    _productQuantity: 5
+  },
+  {
+    _productID: "HP001",
+    _productTitle: "Wireless Headphones",
+    imageUrl: "assets/images/headphones.jpg",
+    _productCategory: "Headphones",
+    _prouctPrice: "500 DHS",
+    _productQuantity: 0
+  }
+];
+
+// Shopping cart storage
 let cart = [];
 
-app.get("/api/products", (req, res) => {
-  let products = [
-    {
-      productID: "REFAZER",
-      productTitle: "Tablette SAM 12 Pouce",
-      productImage: "samsung-tab-12.png",
-      category: "tablet",
-      prouctPrice: "2334 DH",
-    },
-    {
-      productID: "EFRRR",
-      productTitle: "IPhone 14",
-      productImage: "iphone-14.png",
-      category: "phone",
-      prouctPrice: "11000 DH",
-    },
-    {
-      productID: "REFAZER",
-      productTitle: "Tablette SAM 12 Pouce",
-      productImage: "samsung-tab-12.png",
-      category: "tablet",
-      prouctPrice: "2334 DH",
-    },
-    {
-      productID: "SQZEE",
-      productTitle: "Smart TV 48 Pouce",
-      productImage: "tv-samsung-48.png",
-      category: "smarttv",
-      prouctPrice: "8000 DH",
-    },
-    {
-      productID: "RTVVV",
-      productTitle: "IPhone 14",
-      productImage: "iphone-14.png",
-      category: "phone",
-      prouctPrice: "11000 DH",
-    },
-    {
-      productID: "SQZEE",
-      productTitle: "Smart TV 48 Pouce",
-      productImage: "tv-samsung-48.png",
-      category: "smarttv",
-      prouctPrice: "8000 DH"
-    },
-    {
-      productID: "REFAZER",
-      productTitle: "Tablette SAM 12 Pouce",
-      productImage: "samsung-tab-12.png",
-      category: "tablet",
-      prouctPrice: "2334 DH",
-    },
-    {
-      productID: "SQZEE",
-      productTitle: "Smart TV 48 Pouce",
-      productImage: "tv-samsung-48.png",
-      category: "smarttv",
-      prouctPrice: "8000 DH"
-    },
-
-    {
-      productID: "REFAZER",
-      productTitle: "Tablette SAM 12 Pouce",
-      productImage: "samsung-tab-12.png",
-      category: "tablet",
-      prouctPrice: "2334 DH",
-    },
-  ];
-  res.send(products);
+// Products endpoint
+app.get('/api/products', (req, res) => {
+  res.json(products);
 });
 
-app.post("/api/cart", (req, res) => {
+// Add to cart endpoint
+app.post('/api/cart', (req, res) => {
   cart = req.body;
-  setTimeout(() => res.status(201).send(), 20);
+  res.status(201).json({ message: 'Cart updated successfully' });
 });
 
-app.get("/api/cart", (req, res) => res.send(cart));
+// Get cart endpoint
+app.get('/api/cart', (req, res) => {
+  res.json(cart);
+});
 
-const port = 3000;
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Something went wrong!' });
+});
 
-app.listen(port, () => console.log(`API Server listening on port ${port}`));
-
-
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`API Endpoints:`);
+  console.log(`- GET    /api/products`);
+  console.log(`- GET    /api/cart`);
+  console.log(`- POST   /api/cart`);
+});

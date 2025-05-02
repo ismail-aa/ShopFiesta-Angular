@@ -3,6 +3,7 @@ import { Product } from '../models/Product';
 import { ShoppingCartItem } from '../models/ShoppingCartItem';
 import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { ProductService } from './product.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,19 +11,36 @@ import { HttpClient } from '@angular/common/http';
 export class CartService {
   
   private cartItems: Product[] = [];
-  carts: Product[] = []
+  private apiUrl = 'http://localhost:3000/api';
 
-  constructor(private http:HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private productService: ProductService
+  ) {}
 
-  getProductsList() : Observable<Product[]> {
-    return this.http.get<Product[]>("$(this.baseUrl)/products");
+  getProductsList() {
+    return this.productService.getProducts();
   }
 
-  addToCart(product: Product){
-    this.carts.push(product)
-    this.http.post('api/cart', this.carts).subscribe(() => {
-      console.log("Product :" + product.productTitle + " added to cart successfully!");
-    })
+  addToCart(product: Product) {
+    const existingItem = this.cartItems.find(item => item.productID === product.productID);
+    
+    if (existingItem) {
+      existingItem.productQuantity += 1;
+    } else {
+      // Use your original Product constructor
+      const productCopy = new Product(
+        product.productID,
+        product.productTitle,
+        product.prouctPrice,
+        product.productCategory,
+        1, // Initial quantity
+        product.image
+      );
+      this.cartItems.push(productCopy);
+    }
+    
+    return this.http.post(this.apiUrl + '/cart', this.cartItems);
   }
 
   /*addToCart(product: Product): void {

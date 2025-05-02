@@ -23,10 +23,15 @@ export class CatalogComponent {
   products: Product[] = [];
 
   ngOnInit(): void {
-    this.cartService.getProductsList().subscribe(products => {
-      this.products = products
-    })
-    console.log("child OnInit is called")
+    this.cartService.getProductsList().subscribe({
+      next: (products) => {
+        this.products = products;
+        console.log('Products loaded:', products);
+      },
+      error: (err) => {
+        console.error('Error loading products:', err);
+      }
+    });
   }
 
   selectedProduct: Product | null = null;
