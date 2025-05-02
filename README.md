@@ -27,4 +27,20 @@ there are a few branches and tags :
 - prod : the final code of the project and it's ready to deploy. it has the tag v1.0
 - main : has the main code and the updated readme.md file that details this project
 
+# Update :
+
+- v1.2 : the app is working using a local api server. to run the test, use the command ``` node index.js ``` in a terminal within the path /api-server folder then run the command ``` ng serve ``` in another terminal within the main folder to run the test and see the results for yourself.
+
+also,the products ID has been changed into a string this time to match the TP. as for the new results,here they are (same logic and interfaces though) :
+
+- Basic display :
+
+
+![image](https://github.com/user-attachments/assets/2da1e57e-3d6e-4ba0-9c83-b77eb72bd913)
+
+
+- New product details info :
+
+
+![image](https://github.com/user-attachments/assets/f86233bf-f991-480b-a0b1-211adbad1b4d)
 
