@@ -10,6 +10,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideClientHydration(),
-    provideHttpClient(withFetch()) // This fixes the fetch warning
+    provideHttpClient(withFetch())
   ]
 };
