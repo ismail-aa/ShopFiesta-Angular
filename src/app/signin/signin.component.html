@@ -1,1 +1,39 @@
-<p>signin works!</p>
+<div class="signin-container">
+  <h2>Sign In</h2>
+  
+  <form (ngSubmit)="onSubmit()" class="signin-form">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input 
+        type="text" 
+        id="username" 
+        name="username" 
+        [(ngModel)]="username" 
+        required
+        placeholder="Enter username">
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        [(ngModel)]="password" 
+        required
+        placeholder="Enter password">
+    </div>
+    
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    
+    <button type="submit" class="submit-btn">Sign In</button>
+    
+    <div class="test-credentials">
+      <p>Testing correct credentials:</p>
+      <p>Username: <strong>test</strong></p>
+      <p>Password: <strong>test</strong></p>
+    </div>
+  </form>
+</div>
