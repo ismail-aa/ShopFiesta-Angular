@@ -78,3 +78,36 @@ New displays :
 ![image](https://github.com/user-attachments/assets/5d7c181f-7dae-4d80-b420-1092569065ce)
 
 
+### - v1.2.8 : Added the Internationalisation & Localisation for the project (EN-FR)
+
+here are a few example :
+
+- Home Page :
+
+
+![image](https://github.com/user-attachments/assets/e94de9aa-f640-4f33-9b1d-9598b233878d)
+
+
+- Product Details :
+
+
+![image](https://github.com/user-attachments/assets/357b4be5-2a8f-490d-89f7-db7b408f378b)
+
+
+- Catalog Page : 
+
+
+![image](https://github.com/user-attachments/assets/ce69c73e-c05b-47bb-a2c5-2c3d0d794a62)
+
+
+- Sign in Page :
+
+
+![image](https://github.com/user-attachments/assets/b82b41d8-bd8f-4ce9-9217-7603dead97a8)
+
+
+- Result of the successful login :
+
+
+![image](https://github.com/user-attachments/assets/17bd4a78-3042-4950-9f32-365136b275bc)
+
