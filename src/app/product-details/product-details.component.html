@@ -14,24 +14,24 @@
     
     <div class="details-grid">
       <div class="detail-item">
-        <span class="label">Product ID:</span>
+        <span class="label" i18n>Product ID:</span>
         <span class="value">{{ getDisplayProduct()!.productID }}</span>
       </div>
       <div class="detail-item">
-        <span class="label">Price:</span>
+        <span class="label" i18n>Price:</span>
         <span class="value price">{{ getDisplayProduct()!.prouctPrice }}</span>
       </div>
       <div class="detail-item">
-        <span class="label">Category:</span>
+        <span class="label" i18n>Category:</span>
         <span class="value">{{ getDisplayProduct()!.productCategory }}</span>
       </div>
       <div class="detail-item" [class.low-stock]="getDisplayProduct()!.productQuantity < 10">
-        <span class="label">Available:</span>
+        <span class="label" i18n>Available:</span>
         <span class="value">{{ getDisplayProduct()!.productQuantity }}</span>
       </div>
     </div>
     
-    <button class="buy-btn" (click)="onBuy()" [disabled]="isOutOfStock(getDisplayProduct()!)">
+    <button class="buy-btn" (click)="onBuy()" [disabled]="isOutOfStock(getDisplayProduct()!)" i18n>
       {{ isOutOfStock(getDisplayProduct()!) ? 'Out of Stock' : 'Buy Now' }}
     </button>
   </div>

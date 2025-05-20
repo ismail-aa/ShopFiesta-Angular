@@ -1,9 +1,9 @@
 <div class="signin-container">
-  <h2>Sign In</h2>
+  <h2 i18n>Sign In</h2>
   
   <form (ngSubmit)="onSubmit()" class="signin-form">
     <div class="form-group">
-      <label for="username">Username</label>
+      <label for="username" i18n>Username</label>
       <input 
         type="text" 
         id="username" 
@@ -14,7 +14,7 @@
     </div>
     
     <div class="form-group">
-      <label for="password">Password</label>
+      <label for="password" i18n>Password</label>
       <input 
         type="password" 
         id="password" 
@@ -31,9 +31,9 @@
     <button type="submit" class="submit-btn">Sign In</button>
     
     <div class="test-credentials">
-      <p>Testing correct credentials:</p>
-      <p>Username: <strong>test</strong></p>
-      <p>Password: <strong>test</strong></p>
+      <p i18n>Testing correct credentials:</p>
+      <p i18n>Username: <strong>test</strong></p>
+      <p i18n>Password: <strong>test</strong></p>
     </div>
   </form>
 </div>

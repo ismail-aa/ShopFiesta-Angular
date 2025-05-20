@@ -1,16 +1,16 @@
-<div *ngIf="isLoggedIn" class="welcome-banner">
+<div *ngIf="isLoggedIn" class="welcome-banner" i18n>
   Welcome back, {{ currentUser.username }}! Happy shopping!
 </div>
 
 <div class="category-nav">
-  <h2>Filter by Category</h2>
+  <h2 i18n>Filter by Category</h2>
   <nav>
     <ul>
       <li>
         <a 
           href="#" 
           (click)="filterByCategory(null); $event.preventDefault()"
-          [class.active]="!selectedCategory">
+          [class.active]="!selectedCategory" i18n>
           All Products
         </a>
       </li>
@@ -18,7 +18,7 @@
         <a 
           href="#" 
           (click)="filterByCategory(category); $event.preventDefault()"
-          [class.active]="selectedCategory === category">
+          [class.active]="selectedCategory === category" i18n>
           {{ category }}
         </a>
       </li>
@@ -34,21 +34,21 @@
         <img [src]="product.image" alt="{{ product.productTitle }} image" />
       </div>
       <h3>{{ product.productTitle }}</h3>
-      <p class="price">{{ product.prouctPrice }}</p>
-      <p class="category">{{ product.productCategory }}</p>
-      <p class="quantity" [class.low]="product.productQuantity < 10">
+      <p class="price" i18n>{{ product.prouctPrice }}</p>
+      <p class="category" i18n>{{ product.productCategory }}</p>
+      <p class="quantity" [class.low]="product.productQuantity < 10" i18n>
         Available: {{ product.productQuantity }}
       </p>
       <div class="product-actions">
-        <button (click)="viewProductDetails(product)">
+        <button (click)="viewProductDetails(product)" i18n>
           Details
         </button>
-        <button (click)="addToCart(product)">Add to Cart</button>
+        <button (click)="addToCart(product)" i18n>Add to Cart</button>
       </div>
     </div>
   </div>
 
-  <div *ngIf="filteredProducts.length === 0" class="no-products">
+  <div *ngIf="filteredProducts.length === 0" class="no-products" i18n>
     No available products in this category. Out of stock !
   </div>
 </div>
