@@ -70,6 +70,33 @@ app.get('/api/cart', (req, res) => {
   res.json(cart);
 });
 
+// Add this before the error handling middleware in index.js
+app.post('/api/login', (req, res) => {
+  const { username, password } = req.body;
+  
+  if (username === 'test' && password === 'test') {
+    res.json({ 
+      success: true,
+      message: 'Login successful',
+      user: {
+        username: 'test',
+        firstName: 'Test',
+        lastName: 'User'
+      }
+    });
+  } else {
+    res.status(401).json({ 
+      success: false,
+      message: 'Invalid credentials'
+    });
+  }
+});
+
+// Add logout endpoint
+app.post('/api/logout', (req, res) => {
+  res.json({ success: true, message: 'Logged out successfully' });
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);

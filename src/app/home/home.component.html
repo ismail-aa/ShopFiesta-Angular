@@ -1,0 +1,54 @@
+<div *ngIf="isLoggedIn" class="welcome-banner">
+  Welcome back, {{ currentUser.username }}! Happy shopping!
+</div>
+
+<div class="category-nav">
+  <h2>Filter by Category</h2>
+  <nav>
+    <ul>
+      <li>
+        <a 
+          href="#" 
+          (click)="filterByCategory(null); $event.preventDefault()"
+          [class.active]="!selectedCategory">
+          All Products
+        </a>
+      </li>
+      <li *ngFor="let category of categories">
+        <a 
+          href="#" 
+          (click)="filterByCategory(category); $event.preventDefault()"
+          [class.active]="selectedCategory === category">
+          {{ category }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<div class="catalog-container">
+  <div class="product-grid">
+    <div *ngFor="let product of filteredProducts" 
+         class="product-card">
+      <div class="product-image">
+        <img [src]="product.image" alt="{{ product.productTitle }} image" />
+      </div>
+      <h3>{{ product.productTitle }}</h3>
+      <p class="price">{{ product.prouctPrice }}</p>
+      <p class="category">{{ product.productCategory }}</p>
+      <p class="quantity" [class.low]="product.productQuantity < 10">
+        Available: {{ product.productQuantity }}
+      </p>
+      <div class="product-actions">
+        <button (click)="viewProductDetails(product)">
+          Details
+        </button>
+        <button (click)="addToCart(product)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredProducts.length === 0" class="no-products">
+    No available products in this category. Out of stock !
+  </div>
+</div>
