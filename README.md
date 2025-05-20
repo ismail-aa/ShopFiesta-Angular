@@ -29,7 +29,7 @@ there are a few branches and tags :
 
 # Update :
 
-- v1.2 : the app is working using a local api server. to run the test, use the command ``` node index.js ``` in a terminal within the path /api-server folder then run the command ``` ng serve ``` in another terminal within the main folder to run the test and see the results for yourself.
+### - v1.2 : the app is working using a local api server. to run the test, use the command ``` node index.js ``` in a terminal within the path /api-server folder then run the command ``` ng serve ``` in another terminal within the main folder to run the test and see the results for yourself.
 
 also,the products ID has been changed into a string this time to match the TP. as for the new results,here they are (same logic and interfaces though) :
 
@@ -43,4 +43,38 @@ also,the products ID has been changed into a string this time to match the TP. a
 
 
 ![image](https://github.com/user-attachments/assets/f86233bf-f991-480b-a0b1-211adbad1b4d)
+
+### - v1.2.7 : added the routes,the signin form and the filter per category + fixed some issues to make it work properly
+
+New displays :
+
+- Home page :
+
+
+![image](https://github.com/user-attachments/assets/66a26f5e-e947-48a5-9615-8a9cb595cfe9)
+
+
+- Product Details Page :
+
+
+![image](https://github.com/user-attachments/assets/deff4dec-2873-4cbd-b646-7262af4851f9)
+
+
+- Catalog Page :
+
+
+![image](https://github.com/user-attachments/assets/889d03f7-9f07-4e95-9e28-3fac2b283b25)
+
+
+- Sign in Page (with working example) :
+
+
+![image](https://github.com/user-attachments/assets/bbd19130-0703-4f16-b92b-d416cf2fae72)
+
+
+- Result of the successful login :
+
+
+![image](https://github.com/user-attachments/assets/5d7c181f-7dae-4d80-b420-1092569065ce)
+
 
