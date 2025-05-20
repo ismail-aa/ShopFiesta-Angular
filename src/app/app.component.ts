@@ -13,24 +13,29 @@ import { Router } from '@angular/router';
 })
 export class AppComponent {
   title = 'TP2Angular';
+  private isBrowser: boolean = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
 
   constructor(private http: HttpClient, private router: Router) {}
 
   get isLoggedIn(): boolean {
-    return localStorage.getItem('currentUser') !== null;
+    return this.isBrowser ? localStorage.getItem('currentUser') !== null : false;
   }
 
   get currentUser(): any {
+    if (!this.isBrowser) return null;
     const user = localStorage.getItem('currentUser');
     return user ? JSON.parse(user) : null;
   }
 
   get loginTime(): Date | null {
+    if (!this.isBrowser) return null;
     const time = localStorage.getItem('loginTime');
     return time ? new Date(time) : null;
   }
 
   logout(): void {
+    if (!this.isBrowser) return;
+    
     this.http.post('http://localhost:3000/api/logout', {}).subscribe({
       next: () => {
         localStorage.removeItem('currentUser');
