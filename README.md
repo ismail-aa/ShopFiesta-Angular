@@ -80,7 +80,9 @@ New displays :
 
 ### - v1.2.8 : Added the Internationalisation & Localisation for the project (EN-FR)
 
-here are a few example :
+to display the app in either english or french, run this command on the terminal first ``` node index.js ``` then click on the link displayed with the port for the language of your choice
+
+here are a few example for the new french display :
 
 - Home Page :
 
