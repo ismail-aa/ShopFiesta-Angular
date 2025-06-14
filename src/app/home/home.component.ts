@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common'; // Added imports
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { ProductService } from '../product.service';
 import { Product } from '../../models/Product';
@@ -18,21 +18,30 @@ export class HomeComponent {
   filteredProducts: Product[] = [];
   selectedCategory: string | null = null;
   selectedProduct: Product | null = null;
-  
-  get isLoggedIn(): boolean {
-    return localStorage.getItem('currentUser') !== null;
-  }
-
-  get currentUser(): any {
-    const user = localStorage.getItem('currentUser');
-    return user ? JSON.parse(user) : null;
-  }
 
   constructor(
     private productService: ProductService,
     private cartService: CartService,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object // Injected PLATFORM_ID
   ) {}
+
+  // SAFE localStorage access
+  get isLoggedIn(): boolean {
+    if (isPlatformBrowser(this.platformId)) {
+      return localStorage.getItem('currentUser') !== null;
+    }
+    return false; // Default for server-side
+  }
+
+  // SAFE localStorage access
+  get currentUser(): any {
+    if (isPlatformBrowser(this.platformId)) {
+      const user = localStorage.getItem('currentUser');
+      return user ? JSON.parse(user) : null;
+    }
+    return null; // Default for server-side
+  }
 
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
