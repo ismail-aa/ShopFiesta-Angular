@@ -1,0 +1,78 @@
+<div class="profile-container">
+  <div class="sidebar">
+    <button 
+      [class.active]="currentView === 'infos'" 
+      (click)="setView('infos')">
+      My Infos
+    </button>
+    <button 
+      [class.active]="currentView === 'tracking'" 
+      (click)="setView('tracking')">
+      Order Tracking
+    </button>
+    <button 
+      [class.active]="currentView === 'history'" 
+      (click)="setView('history')">
+      Purchase History
+    </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin'"
+      [class.active]="currentView === 'users'" 
+      (click)="setView('users')">
+      Users Management
+    </button>
+  </div>
+
+  <div class="content">
+    <div *ngIf="isLoading" class="loading">Loading user data...</div>
+
+    <!-- Infos View -->
+    <div *ngIf="!isLoading && currentView === 'infos'" class="infos-view">
+      <h2>My Profile Information</h2>
+      <div class="user-details">
+        <div class="detail">
+          <span class="label">First Name :</span>
+          <span class="value">{{ currentUser.firstName }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Last Name :</span>
+          <span class="value">{{ currentUser.lastName }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Birth Date :</span>
+          <span class="value">{{ getFormattedBirthDate() }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Username :</span>
+          <span class="value">{{ currentUser.username }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Address :</span>
+          <span class="value">{{ currentUser.address || 'Not specified' }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Account Type :</span>
+          <span class="value">{{ currentUser.role | titlecase }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking View (Placeholder) -->
+    <div *ngIf="currentView === 'tracking'" class="tracking-view">
+      <h2>Order Tracking</h2>
+      <p>This feature will display your current orders and delivery status.</p>
+    </div>
+
+    <!-- History View (Placeholder) -->
+    <div *ngIf="currentView === 'history'" class="history-view">
+      <h2>Purchase History</h2>
+      <p>This feature will display your purchase history.</p>
+    </div>
+
+    <!-- Users Management View (Placeholder) -->
+    <div *ngIf="currentView === 'users'" class="users-view">
+      <h2>Users Management</h2>
+      <p>This admin-only feature will allow user management.</p>
+    </div>
+  </div>
+</div>
