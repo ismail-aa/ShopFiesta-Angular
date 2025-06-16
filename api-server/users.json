@@ -1,0 +1,86 @@
+[
+  {
+    "userId": "user-1",
+    "firstName": "Super",
+    "lastName": "Admin",
+    "birthDate": {
+      "day": 1,
+      "month": 1,
+      "year": 2000
+    },
+    "username": "admin",
+    "password": "admin",
+    "role": "admin",
+    "address": "larache,maroc"
+  },
+  {
+    "userId": "user-2",
+    "firstName": "Gerant",
+    "lastName": "Store",
+    "birthDate": {
+      "day": 2,
+      "month": 2,
+      "year": 2005
+    },
+    "username": "gerant",
+    "password": "gerant",
+    "role": "gerant",
+    "address": "rabat,maroc"
+  },
+  {
+    "userId": "user-3",
+    "firstName": "Client",
+    "lastName": "Test",
+    "birthDate": {
+      "day": 3,
+      "month": 3,
+      "year": 1990
+    },
+    "username": "client",
+    "password": "client",
+    "role": "client",
+    "address": "casablanca,maroc"
+  },
+  {
+    "userId": "user-1750083690578",
+    "firstName": "test1",
+    "lastName": "test1",
+    "birthDate": {
+      "day": 31,
+      "month": 12,
+      "year": 1999
+    },
+    "username": "test",
+    "password": "test",
+    "role": "client",
+    "address": "tanger,maroc"
+  },
+  {
+    "userId": "user-1750083955498",
+    "firstName": "test2",
+    "lastName": "test2",
+    "birthDate": {
+      "day": 2,
+      "month": 2,
+      "year": 1997
+    },
+    "username": "test2",
+    "password": "test2",
+    "role": "client",
+    "address": "test2"
+  },
+  {
+    "userId": "user-1750087068724",
+    "firstName": "test3",
+    "lastName": "test3",
+    "birthDate": {
+      "day": 3,
+      "month": 3,
+      "year": 2003
+    },
+    "username": "test3",
+    "password": "test3",
+    "role": "client",
+    "address": "tetouan,maroc"
+  }
+]

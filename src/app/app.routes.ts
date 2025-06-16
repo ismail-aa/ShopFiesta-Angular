@@ -4,6 +4,7 @@ import { CatalogComponent } from './catalog/catalog.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
 import { HomeComponent } from './home/home.component';
 import { SigninComponent } from './signin/signin.component';
+import { RegisterComponent } from './register/register.component';
 
 export const routes: Routes = [
 
@@ -12,6 +13,7 @@ export const routes: Routes = [
     {path : 'product-details', component : ProductDetailsComponent, title: 'Product details'},
     //{path : 'cart', component : CartComponent, title: 'My cart'},
     {path : 'signin', component : SigninComponent, title: 'My signin page'},
+    {path: 'register', component: RegisterComponent, title: 'Register' },
     {path : '', redirectTo : '/home', pathMatch : 'full'},
 
 ];

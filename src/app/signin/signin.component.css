@@ -66,20 +66,3 @@
 .submit-btn:hover {
   background-color: #0069d9;
 }
-
-.test-credentials {
-  margin-top: 1rem;
-  padding: 1rem;
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  color: #6c757d;
-}
-
-.test-credentials p {
-  margin: 0.25rem 0;
-}
-
-.test-credentials strong {
-  color: #333;
-}

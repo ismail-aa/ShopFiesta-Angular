@@ -1,11 +1,13 @@
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
 const app = express();
 
-// Enable CORS for all routes
+// Setup
 app.use(cors());
-// Parse JSON bodies
 app.use(express.json());
+const USERS_FILE = path.join(__dirname, 'users.json');
 
 // Sample product data matching your Product class structure
 const products = [
@@ -51,6 +53,93 @@ const products = [
   }
 ];
 
+// Initialize with default users
+let users = [];
+if (fs.existsSync(USERS_FILE)) {
+  users = JSON.parse(fs.readFileSync(USERS_FILE));
+} else {
+  users = [
+    {
+      userId: 'user-1',
+      firstName: 'Super',
+      lastName: 'Admin',
+      birthDate: { day: 1, month: 1, year: 2000 },
+      username: 'admin',
+      password: 'admin',
+      role: 'admin',
+      address: 'larache,maroc'
+    },
+    {
+      userId: 'user-2',
+      firstName: 'Gerant',
+      lastName: 'Store',
+      birthDate: { day: 2, month: 2, year: 2005 },
+      username: 'gerant',
+      password: 'gerant',
+      role: 'gerant',
+      address: 'rabat,maroc'
+    },
+    {
+      userId: 'user-3',
+      firstName: 'Client',
+      lastName: 'Test',
+      birthDate: { day: 3, month: 3, year: 1990 },
+      username: 'client',
+      password: 'client',
+      role: 'client',
+      address: 'casablanca,maroc'
+    }
+  ];
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+}
+
+// Auth Endpoints
+app.post('/api/login', (req, res) => {
+  const { username, password } = req.body;
+  const user = users.find(u => u.username === username && u.password === password);
+  
+  if (user) {
+    const { password, ...userData } = user;
+    res.json({ 
+      success: true,
+      user: userData
+    });
+  } else {
+    res.status(401).json({ 
+      success: false,
+      message: 'Invalid credentials'
+    });
+  }
+});
+
+app.post('/api/register', (req, res) => {
+  const { firstName, lastName, birthDate, username, password, address } = req.body;
+
+  if (users.some(u => u.username === username)) {
+    return res.status(400).json({ error: 'Username already exists' });
+  }
+
+  const newUser = {
+    userId: `user-${Date.now()}`,
+    firstName,
+    lastName,
+    birthDate,
+    username,
+    password,
+    role: 'client',
+    address: address || ''
+  };
+
+  users.push(newUser);
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+
+  const { password: _, ...userData } = newUser;
+  res.status(201).json({ 
+    success: true,
+    user: userData
+  });
+});
+
 // Shopping cart storage
 let cart = [];
 
@@ -68,28 +157,6 @@ app.post('/api/cart', (req, res) => {
 // Get cart endpoint
 app.get('/api/cart', (req, res) => {
   res.json(cart);
-});
-
-// Add this before the error handling middleware in index.js
-app.post('/api/login', (req, res) => {
-  const { username, password } = req.body;
-  
-  if (username === 'test' && password === 'test') {
-    res.json({ 
-      success: true,
-      message: 'Login successful',
-      user: {
-        username: 'test',
-        firstName: 'Test',
-        lastName: 'User'
-      }
-    });
-  } else {
-    res.status(401).json({ 
-      success: false,
-      message: 'Invalid credentials'
-    });
-  }
 });
 
 // Add logout endpoint
