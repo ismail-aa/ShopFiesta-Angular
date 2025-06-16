@@ -83,3 +83,13 @@
 .login-link a:hover {
   text-decoration: underline;
 }
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1; /* Makes both fields in the row equal width */
+  min-width: 0; /* Prevents overflow issues */
+}

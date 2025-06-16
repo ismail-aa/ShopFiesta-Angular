@@ -2,16 +2,19 @@
   <h2>Register</h2>
   
   <form (ngSubmit)="onSubmit()" class="register-form">
-    <div class="form-group">
-      <label for="firstName">First Name</label>
-      <input type="text" id="firstName" name="firstName" 
-             [(ngModel)]="form.firstName" required>
-    </div>
-    
-    <div class="form-group">
-      <label for="lastName">Last Name</label>
-      <input type="text" id="lastName" name="lastName" 
-             [(ngModel)]="form.lastName" required>
+    <!-- First Name & Last Name on same line -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="firstName" 
+               [(ngModel)]="form.firstName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" name="lastName" 
+               [(ngModel)]="form.lastName" required>
+      </div>
     </div>
     
     <div class="form-group">
@@ -26,16 +29,19 @@
       </div>
     </div>
     
-    <div class="form-group">
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" 
-             [(ngModel)]="form.username" required>
-    </div>
-    
-    <div class="form-group">
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" 
-             [(ngModel)]="form.password" required>
+    <!-- Username & Password on same line -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" 
+               [(ngModel)]="form.username" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" 
+               [(ngModel)]="form.password" required>
+      </div>
     </div>
     
     <div class="form-group">

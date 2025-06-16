@@ -82,5 +82,19 @@
     "password": "test3",
     "role": "client",
     "address": "tetouan,maroc"
+  },
+  {
+    "userId": "user-1750087906068",
+    "firstName": "test4",
+    "lastName": "test4",
+    "birthDate": {
+      "day": 30,
+      "month": 11,
+      "year": 2001
+    },
+    "username": "test4",
+    "password": "test4",
+    "role": "client",
+    "address": "nador,maroc"
   }
 ]
