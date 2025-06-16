@@ -40,7 +40,7 @@
         </div>
         <div class="detail">
           <span class="label">Birth Date :</span>
-          <span class="value">{{ getFormattedBirthDate() }}</span>
+          <span class="value">{{ getFormattedBirthDate(currentUser.birthDate) }}</span>
         </div>
         <div class="detail">
           <span class="label">Username :</span>
@@ -71,8 +71,110 @@
 
     <!-- Users Management View (Placeholder) -->
     <div *ngIf="currentView === 'users'" class="users-view">
-      <h2>Users Management</h2>
-      <p>This admin-only feature will allow user management.</p>
+  <h2>Users Management</h2>
+  
+  <div class="user-management-actions">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchTerm" 
+             placeholder="Search users..." (input)="searchUsers()">
+      <button (click)="searchUsers()">Search</button>
     </div>
+    
+    <button class="add-user-btn" (click)="isEditing = true; editedUser = null">
+      Add New User
+    </button>
+  </div>
+
+  <!-- User Edit/Create Form -->
+  <div *ngIf="isEditing" class="user-form">
+    <h3>{{ editedUser ? 'Edit User' : 'Create New User' }}</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input [(ngModel)]="(editedUser || newUser).firstName" title="firstname" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input [(ngModel)]="(editedUser || newUser).lastName" title="lastName" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+  <div class="form-group">
+    <label>Username</label>
+    <input [(ngModel)]="(editedUser || newUser).username" title="username" required>
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <div class="password-toggle">
+      <input [type]="showPassword ? 'text' : 'password'" 
+             [(ngModel)]="(editedUser || newUser).password" 
+             title="password" 
+             [required]="!editedUser">
+      <span class="toggle-icon" (click)="showPassword = !showPassword">
+        <a *ngIf="!showPassword" class="eye-icon">👁️</a>
+        <a *ngIf="showPassword" class="eye-slash-icon">🙈</a>
+      </span>
+    </div>
+  </div>
+</div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Role</label>
+        <select [(ngModel)]="(editedUser || newUser).role" title="role" required>
+          <option value="admin">Admin</option>
+          <option value="gerant">Gerant</option>
+          <option value="client">Client</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input [(ngModel)]="(editedUser || newUser).address" title="address">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>Birth Date</label>
+      <div class="birth-date-inputs">
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.day" 
+               placeholder="Day" min="1" max="31" required>
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.month" 
+               placeholder="Month" min="1" max="12" required>
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.year" 
+               placeholder="Year" required>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button (click)="editedUser ? saveUser() : createUser()">
+        {{ editedUser ? 'Update' : 'Create' }}
+      </button>
+      <button class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list">
+    <div class="user-card" *ngFor="let user of allUsers">
+      <div class="user-info">
+        <h4>{{ user.firstName }} {{ user.lastName }}</h4>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Role:</strong> {{ user.role | titlecase }}</p>
+        <p><strong>Birth Date:</strong> {{ getFormattedBirthDate(user.birthDate) }}</p>
+        <p><strong>Address:</strong> {{ user.address || 'Not specified' }}</p>
+      </div>
+      <div class="user-actions">
+        <button (click)="startEdit(user)">Edit</button>
+        <button class="delete-btn" 
+                (click)="deleteUser(user.userId)"
+                [disabled]="user.userId === currentUser.userId">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
   </div>
 </div>

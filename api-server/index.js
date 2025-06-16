@@ -93,6 +93,92 @@ if (fs.existsSync(USERS_FILE)) {
   fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
 }
 
+// Get all users (admin only)
+app.get('/api/users', (req, res) => {
+  const includePassword = req.query.includePassword === 'true';
+  
+  res.json(users.map(user => {
+    if (includePassword) {
+      return user; // Return full user data including password
+    }
+    const { password, ...userData } = user;
+    return userData;
+  }));
+});
+
+// Add this to your index.js
+app.post('/api/admin/users', (req, res) => {
+  const { firstName, lastName, birthDate, username, password, role, address } = req.body;
+
+  if (users.some(u => u.username === username)) {
+    return res.status(400).json({ error: 'Username already exists' });
+  }
+
+  const newUser = {
+    userId: `user-${Date.now()}`,
+    firstName,
+    lastName,
+    birthDate,
+    username,
+    password,
+    role: role || 'client', // Use the provided role
+    address: address || ''
+  };
+
+  users.push(newUser);
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+
+  const { password: _, ...userData } = newUser;
+  res.status(201).json({ 
+    success: true,
+    user: userData
+  });
+});
+
+// Update user
+app.put('/api/users/:id', (req, res) => {
+  const userId = req.params.id;
+  const updates = req.body;
+  
+  // Get the requesting user
+  const requestingUser = users.find(u => u.username === req.headers['x-username']);
+  
+  const userIndex = users.findIndex(u => u.userId === userId);
+  if (userIndex === -1) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  // Only allow changing role to admin if requesting user is admin
+  if (updates.role === 'admin' && (!requestingUser || requestingUser.role !== 'admin')) {
+    return res.status(403).json({ error: 'Only admins can create other admins' });
+  }
+
+  users[userIndex] = { ...users[userIndex], ...updates };
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+  
+  const { password, ...updatedUser } = users[userIndex];
+  res.json(updatedUser);
+});
+
+// Delete user
+app.delete('/api/users/:id', (req, res) => {
+  const userId = req.params.id;
+  
+  const userIndex = users.findIndex(u => u.userId === userId);
+  if (userIndex === -1) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  // Don't allow deleting yourself
+  if (users[userIndex].username === req.headers['x-username']) {
+    return res.status(400).json({ error: 'Cannot delete your own account' });
+  }
+
+  users.splice(userIndex, 1);
+  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+  res.json({ success: true });
+});
+
 // Auth Endpoints
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;

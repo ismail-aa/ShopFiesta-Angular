@@ -66,8 +66,8 @@
     },
     "username": "test2",
     "password": "test2",
-    "role": "client",
-    "address": "test2"
+    "role": "gerant",
+    "address": "hoceima,maroc"
   },
   {
     "userId": "user-1750087068724",
@@ -80,7 +80,7 @@
     },
     "username": "test3",
     "password": "test3",
-    "role": "client",
+    "role": "admin",
     "address": "tetouan,maroc"
   },
   {
