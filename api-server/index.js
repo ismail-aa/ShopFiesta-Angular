@@ -235,7 +235,7 @@ app.post('/api/register', (req, res) => {
 });
 
 // Shopping cart storage
-let cart = [];
+let cart = {};
 
 // Products endpoint
 app.get('/api/products', (req, res) => {
@@ -332,6 +332,50 @@ app.post('/api/cart', (req, res) => {
 // Get cart endpoint
 app.get('/api/cart', (req, res) => {
   res.json(cart);
+});
+
+// Get user's cart
+app.get('/api/cart/:userId', (req, res) => {
+  const userCart = cart[req.params.userId] || [];
+  res.json(userCart);
+});
+
+// Update user's cart
+app.post('/api/cart/:userId', (req, res) => {
+  const userId = req.params.userId;
+  cart[userId] = req.body;
+  res.status(201).json({ message: 'Cart updated successfully' });
+});
+
+// Clear user's cart
+app.delete('/api/cart/:userId', (req, res) => {
+  const userId = req.params.userId;
+  delete cart[userId];
+  res.json({ success: true });
+});
+
+// Checkout endpoint
+app.post('/api/checkout/:userId', (req, res) => {
+  const userId = req.params.userId;
+  const userCart = cart[userId] || [];
+  
+  try {
+    userCart.forEach(cartItem => {
+      const product = products.find(p => p._productID === cartItem.itemProduct._productID); // Changed from productID
+      if (!product) throw new Error(`Product ${cartItem.itemProduct._productID} not found`);
+      if (product._productQuantity < cartItem.quantity) {
+        throw new Error(`Not enough stock for ${product._productTitle}`);
+      }
+      product._productQuantity -= cartItem.quantity;
+    });
+    
+    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+    delete cart[userId];
+    
+    res.json({ success: true });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
 });
 
 // Add logout endpoint

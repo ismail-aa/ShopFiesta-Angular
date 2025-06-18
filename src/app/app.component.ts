@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { CartService } from './cart.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -14,8 +16,11 @@ import { Router } from '@angular/router';
 export class AppComponent {
   title = 'TP2Angular';
   private isBrowser: boolean = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
+  cartCount$: Observable<number>; // Declare first
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router, private cartService: CartService) {
+    this.cartCount$ = this.cartService.getCartCount();
+  }
 
   get isLoggedIn(): boolean {
     return this.isBrowser ? localStorage.getItem('currentUser') !== null : false;

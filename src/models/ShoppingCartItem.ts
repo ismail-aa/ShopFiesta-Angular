@@ -1,33 +1,21 @@
-import { Product } from "./Product"
+import { Product } from './Product';
 
 export class ShoppingCartItem {
-    public get quantity(): number {
-        return this._quantity
-    }
-    public set quantity(value: number) {
-        this._quantity = value
-    }
-    
+    constructor(
+        public itemProduct: Product,
+        public quantity: number = 1
+    ) {}
 
-    constructor(readonly itemProduct: Product, private _quantity: number = 1 ){
-
+    addQuantity(amount: number = 1): void {
+        this.quantity += amount;
     }
 
-    public addProduct(shoppingCartItem: ShoppingCartItem){
-        if(this.itemProduct.productID == shoppingCartItem.itemProduct.productID){
-            this.quantity += shoppingCartItem.quantity
-        }
-
+    subtractQuantity(amount: number = 1): void {
+        this.quantity = Math.max(0, this.quantity - amount);
     }
 
-    public subtractProduct(shoppingCartItem: ShoppingCartItem){
-        if(this.itemProduct.productID == shoppingCartItem.itemProduct.productID){
-            this.quantity -= shoppingCartItem.quantity
-        }
-    }
-
-    public displayProduct(){
-        return "Title: "+ this.itemProduct.productTitle + ", quantity: " + this.quantity
+    get totalPrice(): number {
+        const price = parseFloat(this.itemProduct.prouctPrice.replace(' DHS', '').trim()); // Changed to use getter
+        return price * this.quantity;
     }
 }
-

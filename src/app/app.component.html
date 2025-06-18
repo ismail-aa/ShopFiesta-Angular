@@ -6,6 +6,7 @@
       <li *ngIf="!isLoggedIn"><a routerLink="/signin" routerLinkActive="active" i18n>Sign In</a></li>
       <li *ngIf="!isLoggedIn"><a routerLink="/register" routerLinkActive="active" i18n>Register</a></li>
       <li *ngIf="isLoggedIn"><a routerLink="/profile" routerLinkActive="active" i18n>Profile</a></li>
+      <li *ngIf="isLoggedIn"><a routerLink="/cart" routerLinkActive="active">Cart ({{ cartCount$ | async }})</a></li>
       <li *ngIf="isLoggedIn" class="welcome-message" i18n>
         Welcome, {{ currentUser.username }} - Time Of Login : {{ loginTime | date:'medium' }}
         <button (click)="logout()" class="logout-btn">Logout</button>

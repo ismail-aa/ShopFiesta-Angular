@@ -1,88 +1,110 @@
 import { Injectable } from '@angular/core';
-import { Product } from '../models/Product';
-import { ShoppingCartItem } from '../models/ShoppingCartItem';
-import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { ProductService } from './product.service';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { ShoppingCart } from '../models/ShoppingCart';
+import { ShoppingCartItem } from '../models/ShoppingCartItem';
+import { Product } from '../models/Product';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  
-  private cartItems: Product[] = [];
   private apiUrl = 'http://localhost:3000/api';
-
-  constructor(
-    private http: HttpClient,
-    private productService: ProductService
-  ) {}
-
-  getProductsList() {
-    return this.productService.getProducts();
+  private currentUser: any;
+  private cartSubject = new BehaviorSubject<ShoppingCart>(new ShoppingCart());
+  
+  constructor(private http: HttpClient) {
+  // Check if localStorage exists (browser-only)
+    if (typeof localStorage !== 'undefined') {
+      const userData = localStorage.getItem('currentUser');
+      this.currentUser = userData ? JSON.parse(userData) : null;
+    }
+    this.loadCart();
   }
 
-  addToCart(product: Product) {
-    const existingItem = this.cartItems.find(item => item.productID === product.productID);
+  getCart(): Observable<ShoppingCart> {
+    return this.cartSubject.asObservable();
+  }
+
+  private loadCart(): void {
+    if (!this.currentUser) return;
     
-    if (existingItem) {
-      existingItem.productQuantity += 1;
-    } else {
-      // Use your original Product constructor
-      const productCopy = new Product(
-        product.productID,
-        product.productTitle,
-        product.prouctPrice,
-        product.productCategory,
-        1, // Initial quantity
-        product.image
+    this.http.get<ShoppingCartItem[]>(`${this.apiUrl}/cart/${this.currentUser.userId}`)
+      .subscribe({
+        next: (items) => {
+          const cart = new ShoppingCart(items.map(item => 
+            new ShoppingCartItem(item.itemProduct, item.quantity)
+          ));
+          this.cartSubject.next(cart);
+        },
+        error: (err) => {
+          console.error('Error loading cart:', err);
+        }
+      });
+  }
+
+  addToCart(product: Product, quantity: number = 1): void {
+    const currentCart = this.cartSubject.value;
+    const newItem = new ShoppingCartItem(product, quantity);
+    currentCart.addItem(newItem);
+    this.updateServerCart(currentCart);
+  }
+
+  updateItemQuantity(productId: string, change: number): void {
+    const currentCart = this.cartSubject.value;
+    
+    if (change > 0) {
+      const item = currentCart.items.find(i => 
+        i.itemProduct.productID === productId // Changed to use getter
       );
-      this.cartItems.push(productCopy);
+      if (item) {
+        item.addQuantity(change);
+      }
+    } else {
+      currentCart.removeItem(productId, Math.abs(change));
     }
     
-    return this.http.post(this.apiUrl + '/cart', this.cartItems);
+    this.updateServerCart(currentCart);
   }
 
-  /*addToCart(product: Product): void {
-
-    const existingItem = this.cartItems.find(item => item.productID === product.productID);
-    
-    if (existingItem) {
-      existingItem.productQuantity += 1;
-    } else {
-      const productCopy = new Product(
-        product.productID,
-        product.productTitle,
-        product.prouctPrice,
-        product.productCategory,
-        1, // Start with quantity 1 in cart
-        product.image
-      );
-      this.cartItems.push(productCopy);
-    }
-  }*/
-
-  removeFromCart(productId: String): void {
-    this.cartItems = this.cartItems.filter(item => item.productID !== productId);
-  }
-
-  getCartItems(): Product[] {
-    return [...this.cartItems]; // Return a copy of the array
-  }
-
-  getCartCount(): number {
-    return this.cartItems.reduce((total, item) => total + item.productQuantity, 0);
+  removeItem(productId: string): void {
+    const currentCart = this.cartSubject.value;
+    currentCart.removeItem(productId, Infinity); // Remove all quantity
+    this.updateServerCart(currentCart);
   }
 
   clearCart(): void {
-    this.cartItems = [];
+    const currentCart = this.cartSubject.value;
+    currentCart.clearCart();
+    this.updateServerCart(currentCart);
   }
 
-  getTotalPrice(): string {
-    const total = this.cartItems.reduce((sum, item) => {
-      const price = parseFloat(item.prouctPrice.replace(' DH', '').trim());
-      return sum + (price * item.productQuantity);
-    }, 0);
-    return `${total.toFixed(2)} DH`;
+  private updateServerCart(cart: ShoppingCart): void {
+    if (!this.currentUser) return;
+    
+    // Convert items to server format
+    const cartItems = cart.items.map(item => ({
+      itemProduct: {
+        _productID: item.itemProduct.productID,
+        _productTitle: item.itemProduct.productTitle,
+        _prouctPrice: item.itemProduct.prouctPrice,
+        _productCategory: item.itemProduct.productCategory,
+        _productQuantity: item.itemProduct.productQuantity,
+        imageUrl: item.itemProduct.image
+      },
+      quantity: item.quantity
+    }));
+    
+    this.http.post(`${this.apiUrl}/cart/${this.currentUser.userId}`, cartItems).subscribe({
+      next: () => this.cartSubject.next(cart),
+      error: (err) => console.error('Error updating cart:', err)
+    });
+  }
+
+  getCartCount(): Observable<number> {
+    return this.cartSubject.pipe(
+      map(cart => cart.getItemCount())
+    );
   }
 }
