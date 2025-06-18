@@ -56,7 +56,7 @@ export class CartService {
     
     if (change > 0) {
       const item = currentCart.items.find(i => 
-        i.itemProduct.productID === productId // Changed to use getter
+        i.itemProduct.productID === productId
       );
       if (item) {
         item.addQuantity(change);
@@ -65,12 +65,15 @@ export class CartService {
       currentCart.removeItem(productId, Math.abs(change));
     }
     
+    // Force recalculation
+    currentCart.calculateTotal();
     this.updateServerCart(currentCart);
   }
 
   removeItem(productId: string): void {
     const currentCart = this.cartSubject.value;
-    currentCart.removeItem(productId, Infinity); // Remove all quantity
+    currentCart.removeItem(productId, Infinity);
+    currentCart.calculateTotal();
     this.updateServerCart(currentCart);
   }
 
