@@ -6,52 +6,60 @@ const app = express();
 
 // Setup
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));  // Increase from default ~100kb to 10MB
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 const USERS_FILE = path.join(__dirname, 'users.json');
+const PRODUCTS_FILE = path.join(__dirname, 'products.json');
 
-// Sample product data matching your Product class structure
-const products = [
-  {
-    _productID: "TAB001",
-    _productTitle: "Tablette SAM 12 Pouce",
-    imageUrl: "assets/images/tablet.jpg",
-    _productCategory: "Tablette",
-    _prouctPrice: "2334 DHS",
-    _productQuantity: 15
-  },
-  {
-    _productID: "PHN001",
-    _productTitle: "IPHONE 14 PRO",
-    imageUrl: "assets/images/iphone.jpg",
-    _productCategory: "Iphone",
-    _prouctPrice: "13000 DHS",
-    _productQuantity: 5
-  },
-  {
-    _productID: "TV001",
-    _productTitle: "SMART TV 42 P",
-    imageUrl: "assets/images/tv.jpg",
-    _productCategory: "TV",
-    _prouctPrice: "4000 DHS",
-    _productQuantity: 20
-  },
-  {
-    _productID: "LAP001",
-    _productTitle: "Laptop Dell XPS",
-    imageUrl: "assets/images/laptop.jpg",
-    _productCategory: "Laptop",
-    _prouctPrice: "9000 DHS",
-    _productQuantity: 5
-  },
-  {
-    _productID: "HP001",
-    _productTitle: "Wireless Headphones",
-    imageUrl: "assets/images/headphones.jpg",
-    _productCategory: "Headphones",
-    _prouctPrice: "500 DHS",
-    _productQuantity: 0
-  }
-];
+// Initialize with default products
+let products = [];
+if (fs.existsSync(PRODUCTS_FILE)) {
+  products = JSON.parse(fs.readFileSync(PRODUCTS_FILE));
+} else {
+  products = [
+    {
+      _productID: "TAB001",
+      _productTitle: "Tablette SAM 12 Pouce",
+      imageUrl: "assets/images/tablet.jpg",
+      _productCategory: "Tablette",
+      _prouctPrice: "2334 DHS",
+      _productQuantity: 15
+    },
+    {
+      _productID: "PHN001",
+      _productTitle: "IPHONE 14 PRO",
+      imageUrl: "assets/images/iphone.jpg",
+      _productCategory: "Iphone",
+      _prouctPrice: "13000 DHS",
+      _productQuantity: 5
+    },
+    {
+      _productID: "TV001",
+      _productTitle: "SMART TV 42 P",
+      imageUrl: "assets/images/tv.jpg",
+      _productCategory: "TV",
+      _prouctPrice: "4000 DHS",
+      _productQuantity: 20
+    },
+    {
+      _productID: "LAP001",
+      _productTitle: "Laptop Dell XPS",
+      imageUrl: "assets/images/laptop.jpg",
+      _productCategory: "Laptop",
+      _prouctPrice: "9000 DHS",
+      _productQuantity: 5
+    },
+    {
+      _productID: "HP001",
+      _productTitle: "Wireless Headphones",
+      imageUrl: "assets/images/headphone.jpg",
+      _productCategory: "Headphones",
+      _prouctPrice: "500 DHS",
+      _productQuantity: 0
+    }
+  ];
+  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+}
 
 // Initialize with default users
 let users = [];
@@ -232,6 +240,87 @@ let cart = [];
 // Products endpoint
 app.get('/api/products', (req, res) => {
   res.json(products);
+});
+
+app.get('/api/products/low-stock', (req, res) => {
+  const threshold = parseInt(req.query.threshold) || 5;
+  const lowStockProducts = products.filter(p => p._productQuantity <= threshold);
+  res.json(lowStockProducts);
+});
+
+// endpoint for image upload
+app.post('/api/upload-image', express.json({ limit: '10mb' }), express.json(), (req, res) => {
+  const { imageData } = req.body;
+  
+  if (!imageData) {
+    return res.status(400).json({ error: 'No image data provided' });
+  }
+
+  // Simple validation - check if it looks like a base64 image
+  if (!imageData.startsWith('data:image/')) {
+    return res.status(400).json({ error: 'Invalid image format' });
+  }
+
+  res.json({ 
+    success: true,
+    imageUrl: imageData // We'll store the Base64 data directly
+  });
+});
+
+app.post('/api/products',express.json({ limit: '10mb' }), (req, res) => {
+  const newProduct = req.body;
+  
+  // Set default image if none provided
+  if (!newProduct.imageUrl) {
+    newProduct.imageUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='; // 1x1 transparent pixel
+  }
+
+  // Validate required fields
+  if (!newProduct._productID || !newProduct._productTitle || !newProduct._productCategory || 
+      !newProduct._prouctPrice || newProduct._productQuantity === undefined) {
+    return res.status(400).json({ error: 'Missing required fields' });
+  }
+  
+  // Check if product ID already exists
+  if (products.some(p => p._productID === newProduct._productID)) {
+    return res.status(400).json({ error: 'Product ID already exists' });
+  }
+  
+  products.push(newProduct);
+  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+  res.status(201).json(newProduct);
+});
+
+app.put('/api/products/:id',express.json({ limit: '10mb' }), (req, res) => {
+  const productId = req.params.id;
+  const updates = req.body;
+  
+  const productIndex = products.findIndex(p => p._productID === productId);
+  if (productIndex === -1) {
+    return res.status(404).json({ error: 'Product not found' });
+  }
+  
+  // Don't allow changing product ID
+  if (updates._productID && updates._productID !== productId) {
+    return res.status(400).json({ error: 'Cannot change product ID' });
+  }
+  
+  products[productIndex] = { ...products[productIndex], ...updates };
+  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+  res.json(products[productIndex]);
+});
+
+app.delete('/api/products/:id', (req, res) => {
+  const productId = req.params.id;
+  
+  const productIndex = products.findIndex(p => p._productID === productId);
+  if (productIndex === -1) {
+    return res.status(404).json({ error: 'Product not found' });
+  }
+  
+  products.splice(productIndex, 1);
+  fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+  res.json({ success: true });
 });
 
 // Add to cart endpoint

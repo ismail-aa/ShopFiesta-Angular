@@ -21,6 +21,12 @@
       (click)="setView('users')">
       Users Management
     </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin' || currentUser?.role === 'gerant'"
+      [class.active]="currentView === 'stock'" 
+      (click)="setView('stock')">
+      Stock Management
+    </button>
   </div>
 
   <div class="content">
@@ -68,6 +74,114 @@
       <h2>Purchase History</h2>
       <p>This feature will display your purchase history.</p>
     </div>
+
+    <!-- Stock Management View -->
+<div *ngIf="currentView === 'stock'" class="stock-view">
+  <h2>Stock Management</h2>
+  
+  <div class="stock-management-actions">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="productSearchTerm" 
+             placeholder="Search products..." (input)="searchProducts()">
+      <button (click)="searchProducts()">Search</button>
+    </div>
+    
+    <div class="stock-filter">
+      <label>
+        <input type="checkbox" [(ngModel)]="showLowStockOnly" (change)="loadAllProducts()">
+        Show low stock only (≤ {{lowStockThreshold}})
+      </label>
+      <button class="add-product-btn" (click)="isEditingProduct = true; editedProduct = null">
+        Add New Product
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Edit/Create Form -->
+  <div *ngIf="isEditingProduct" class="product-form">
+    <h3>{{ editedProduct ? 'Edit Product' : 'Create New Product' }}</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Product ID</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productID" 
+               [disabled]="!!editedProduct" title="_productID" required>
+      </div>
+      <div class="form-group">
+        <label>Product Title</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productTitle" title="_productTitle" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Product Image</label>
+        <div class="image-upload-container">
+          <input type="file" (change)="onFileSelected($event)" title="imageUrl" accept="image/*">
+          <button *ngIf="selectedFile" (click)="uploadImage()" [disabled]="uploadingImage">
+            {{ uploadingImage ? 'Uploading...' : 'Upload Image' }}
+          </button>
+          <div *ngIf="(editedProduct || newProduct).imageUrl" class="image-preview">
+            <img [src]="(editedProduct || newProduct).imageUrl" alt="Preview">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productCategory" title="_productCategory" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._prouctPrice" title="_prouctPrice" required>
+      </div>
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" [(ngModel)]="(editedProduct || newProduct)._productQuantity" 
+               min="0" title="_productQuantity" required>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button (click)="editedProduct ? saveProduct() : createProduct()">
+        {{ editedProduct ? 'Update' : 'Create' }}
+      </button>
+      <button class="cancel-btn" (click)="cancelEditProduct()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Products List -->
+  <div class="products-list">
+    <div class="product-card" *ngFor="let product of showLowStockOnly ? lowStockProducts : allProducts">
+      <div class="product-image">
+        <img [src]="product.imageUrl" alt="{{product._productTitle}}">
+      </div>
+      <div class="product-info">
+        <h4>{{ product._productTitle }}</h4>
+        <p><strong>ID:</strong> {{ product._productID }}</p>
+        <p><strong>Category:</strong> {{ product._productCategory }}</p>
+        <p><strong>Price:</strong> {{ product._prouctPrice }}</p>
+        <p [class.low-stock]="product._productQuantity <= lowStockThreshold" 
+          [class.out-of-stock]="product._productQuantity === 0">
+          <strong>Quantity:</strong> {{ product._productQuantity }}
+          <span *ngIf="product._productQuantity <= lowStockThreshold && product._productQuantity > 0" 
+                class="stock-warning">(Low Stock!)</span>
+          <span *ngIf="product._productQuantity === 0" class="stock-warning">(Out of Stock!)</span>
+        </p>
+      </div>
+      <div class="product-actions">
+      <button (click)="startEditProduct(product)" class="edit-btn">Edit</button>
+      <button class="delete-btn" 
+              (click)="deleteProduct(product._productID)"
+              [disabled]="product._productQuantity === 0">
+        Delete
+      </button>
+      </div>
+    </div>
+  </div>
+</div>
 
     <!-- Users Management View (Placeholder) -->
     <div *ngIf="currentView === 'users'" class="users-view">

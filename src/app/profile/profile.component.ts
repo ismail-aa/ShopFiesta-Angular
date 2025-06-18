@@ -32,6 +32,27 @@ export class ProfileComponent {
     birthDate: { day: 1, month: 1, year: 2000 }
   };
 
+  // Stock management properties
+  allProducts: any[] = [];
+  productSearchTerm: string = '';
+  isEditingProduct: boolean = false;
+  editedProduct: any = null;
+  newProduct: any = {
+    _productID: '',
+    _productTitle: '',
+    imageUrl: 'assets/images/default-product.jpg',
+    _productCategory: '',
+    _prouctPrice: '',
+    _productQuantity: 0
+  };
+  lowStockThreshold: number = 5;
+  lowStockProducts: any[] = [];
+  showLowStockOnly: boolean = false;
+
+  //image upload
+  selectedFile: File | null = null;
+  uploadingImage: boolean = false;
+
   constructor(private http: HttpClient) {
     const userData = localStorage.getItem('currentUser');
     if (userData) {
@@ -41,11 +62,14 @@ export class ProfileComponent {
   }
 
   setView(view: string): void {
-    this.currentView = view;
-    if (view === 'users' && this.currentUser?.role === 'admin') {
-      this.loadAllUsers();
-    }
+  this.currentView = view;
+  if (view === 'users' && this.currentUser?.role === 'admin') {
+    this.loadAllUsers();
   }
+  if (view === 'stock' && (this.currentUser?.role === 'admin' || this.currentUser?.role === 'gerant')) {
+    this.loadAllProducts();
+  }
+}
 
   getFormattedBirthDate(birthDate: any): string {
     if (!birthDate) return 'Not specified';
@@ -148,5 +172,160 @@ export class ProfileComponent {
       address: '',
       birthDate: { day: 1, month: 1, year: 2000 }
     };
+  }
+
+  // Stock management methods
+  loadAllProducts(): void {
+    this.http.get<any[]>('http://localhost:3000/api/products').subscribe({
+      next: (products) => {
+        this.allProducts = products;
+        this.checkLowStock();
+      },
+      error: (err) => {
+        console.error('Error loading products:', err);
+      }
+    });
+  }
+
+  checkLowStock(): void {
+    this.http.get<any[]>(`http://localhost:3000/api/products/low-stock?threshold=${this.lowStockThreshold}`).subscribe({
+      next: (products) => {
+        this.lowStockProducts = products;
+        if (products.length > 0) {
+          this.showLowStockAlert(products);
+        }
+      },
+      error: (err) => {
+        console.error('Error checking low stock:', err);
+      }
+    });
+  }
+
+  showLowStockAlert(products: any[]): void {
+    const productNames = products.map(p => p._productTitle).join(', ');
+    alert(`ATTENTION: Low stock alert for: ${productNames}`);
+  }
+
+  searchProducts(): void {
+    if (!this.productSearchTerm) {
+      this.loadAllProducts();
+      return;
+    }
+    this.allProducts = this.allProducts.filter(product => 
+      product._productTitle.toLowerCase().includes(this.productSearchTerm.toLowerCase()) ||
+      product._productID.toLowerCase().includes(this.productSearchTerm.toLowerCase()) ||
+      product._productCategory.toLowerCase().includes(this.productSearchTerm.toLowerCase())
+    );
+  }
+
+  startEditProduct(product: any): void {
+    this.isEditingProduct = true;
+    this.editedProduct = { ...product };
+    this.selectedFile = null; // Reset any selected file when starting to edit
+  }
+
+  cancelEditProduct(): void {
+    this.isEditingProduct = false;
+    this.editedProduct = null;
+  }
+
+  saveProduct(): void {
+    if (this.editedProduct) {
+      // Validate required fields
+      if (!this.editedProduct._productID || 
+          !this.editedProduct._productTitle || 
+          !this.editedProduct._productCategory || 
+          !this.editedProduct._prouctPrice || 
+          this.editedProduct._productQuantity === undefined) {
+        alert('Please fill all required fields');
+        return;
+      }
+
+      this.http.put(`http://localhost:3000/api/products/${this.editedProduct._productID}`, 
+        this.editedProduct).subscribe({
+        next: (updatedProduct) => {
+          this.loadAllProducts();
+          this.isEditingProduct = false;
+          this.editedProduct = null;
+        },
+        error: (err) => {
+          console.error('Error updating product:', err);
+          alert('Error updating product: ' + (err.error?.error || err.message));
+        }
+      });
+    }
+  }
+
+  deleteProduct(productId: string): void {
+    if (confirm('Are you sure you want to delete this product?')) {
+      this.http.delete(`http://localhost:3000/api/products/${productId}`)
+        .subscribe({
+          next: () => {
+            this.loadAllProducts();
+          },
+          error: (err) => {
+            console.error('Error deleting product:', err);
+          }
+        });
+    }
+  }
+
+  createProduct(): void {
+    // Make sure we have all required fields
+    if (!this.newProduct._productID || 
+        !this.newProduct._productTitle || 
+        !this.newProduct._productCategory || 
+        !this.newProduct._prouctPrice || 
+        this.newProduct._productQuantity === undefined) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    this.http.post('http://localhost:3000/api/products', this.newProduct).subscribe({
+      next: (createdProduct) => {
+        this.loadAllProducts();
+        this.resetNewProductForm();
+        this.isEditingProduct = false;
+      },
+      error: (err) => {
+        console.error('Error creating product:', err);
+        alert('Error creating product: ' + (err.error?.error || err.message));
+      }
+    });
+  }
+
+  resetNewProductForm(): void {
+    this.newProduct = {
+      _productID: '',
+      _productTitle: '',
+      imageUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+      _productCategory: '',
+      _prouctPrice: '',
+      _productQuantity: 0
+    };
+    this.selectedFile = null;
+  }
+
+  //image upload
+  onFileSelected(event: any): void {
+    this.selectedFile = event.target.files[0];
+  }
+
+  uploadImage(): void {
+    if (!this.selectedFile) return;
+
+    this.uploadingImage = true;
+    
+    const reader = new FileReader();
+    reader.onload = (event: any) => {
+      if (this.editedProduct) {
+        this.editedProduct.imageUrl = event.target.result;
+      } else {
+        this.newProduct.imageUrl = event.target.result;
+      }
+      this.uploadingImage = false;
+      this.selectedFile = null;
+    };
+    reader.readAsDataURL(this.selectedFile);
   }
 }
