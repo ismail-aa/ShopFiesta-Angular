@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Product } from '../../models/Product';
-import { ShoppingCartItem } from '../../models/ShoppingCartItem';
-import { CartService } from '../cart.service';
+import { Product } from '../../../models/Product';
+import { ShoppingCartItem } from '../../../models/ShoppingCartItem';
+import { CartService } from '../../services/cart.service';
 import { ProductDetailsComponent } from "../product-details/product-details.component";
 import { HttpClient } from '@angular/common/http';
 

@@ -1,9 +1,9 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common'; // Added imports
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
-import { ProductService } from '../product.service';
-import { Product } from '../../models/Product';
-import { CartService } from '../cart.service';
+import { ProductService } from '../../services/product.service';
+import { Product } from '../../../models/Product';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-home',
@@ -13,7 +13,7 @@ import { CartService } from '../cart.service';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
-  categories = ['Laptop', 'TV', 'Iphone', 'Headphones', 'Tablette'];
+  categories: string[] = [];
   products: Product[] = [];
   filteredProducts: Product[] = [];
   selectedCategory: string | null = null;
@@ -48,11 +48,25 @@ export class HomeComponent {
       next: (products) => {
         this.products = products;
         this.filteredProducts = this.getAvailableProducts(products);
+        // Generate unique categories from products
+        this.categories = this.getUniqueCategories(products);
       },
       error: (err) => {
         console.error('Error loading products:', err);
       }
     });
+  }
+
+  getUniqueCategories(products: Product[]): string[] {
+    const categories = new Set<string>();
+    products.forEach(product => {
+      if (product.productCategory) {
+        categories.add(product.productCategory.toString());
+      }
+    });
+    return Array.from(categories).sort((a, b) => 
+      a.localeCompare(b, undefined, { sensitivity: 'base' })
+    );
   }
 
   getAvailableProducts(products: Product[]): Product[] {

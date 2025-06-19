@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { CartService } from './cart.service';
+import { CartService } from './services/cart.service';
 import { Observable } from 'rxjs';
 
 @Component({

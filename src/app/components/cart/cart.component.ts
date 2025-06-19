@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CartService } from '../cart.service';
+import { CartService } from '../../services/cart.service';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { ShoppingCart } from '../../models/ShoppingCart';
-import { ShoppingCartItem } from '../../models/ShoppingCartItem';
+import { ShoppingCart } from '../../../models/ShoppingCart';
+import { ShoppingCartItem } from '../../../models/ShoppingCartItem';
 
 @Component({
   selector: 'app-cart',
