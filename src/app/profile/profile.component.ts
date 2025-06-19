@@ -53,11 +53,23 @@ export class ProfileComponent {
   selectedFile: File | null = null;
   uploadingImage: boolean = false;
 
+  //new features
+  specialOffers: any[] = [];
+  purchaseHistory: any[] = [];
+  trackedOrder: any = null;
+  orderTrackingId: string = '';
+
   constructor(private http: HttpClient) {
     const userData = localStorage.getItem('currentUser');
     if (userData) {
       this.currentUser = JSON.parse(userData);
       this.isLoading = false;
+    }
+
+    // Load user-specific data
+    this.loadPurchaseHistory();
+    if (this.currentUser.role === 'admin' || this.currentUser.role === 'gerant') {
+      this.loadSpecialOffers();
     }
   }
 
@@ -327,5 +339,87 @@ export class ProfileComponent {
       this.selectedFile = null;
     };
     reader.readAsDataURL(this.selectedFile);
+  }
+
+  //new features
+  loadSpecialOffers(): void {
+    this.http.get<any[]>('http://localhost:3000/api/offers').subscribe({
+      next: (offers) => {
+        this.specialOffers = offers;
+      },
+      error: (err) => {
+        console.error('Error loading offers:', err);
+      }
+    });
+  }
+
+  loadPurchaseHistory(): void {
+    if (!this.currentUser) return;
+    
+    this.http.get<any[]>(`http://localhost:3000/api/orders/${this.currentUser.userId}`).subscribe({
+      next: (orders) => {
+        this.purchaseHistory = orders;
+      },
+      error: (err) => {
+        console.error('Error loading purchase history:', err);
+      }
+    });
+  }
+
+  trackOrder(): void {
+    if (!this.orderTrackingId) return;
+    
+    this.http.get<any>(`http://localhost:3000/api/orders/track/${this.orderTrackingId}`).subscribe({
+      next: (order) => {
+        this.trackedOrder = order;
+      },
+      error: (err) => {
+        console.error('Error tracking order:', err);
+        alert('Order not found');
+      }
+    });
+  }
+
+  createOffer(): void {
+    const newOffer = {
+      id: `offer-${Date.now()}`,
+      title: 'Special Discount',
+      description: 'Limited time offer!',
+      discount: '20%',
+      validUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() // 1 week from now
+    };
+    
+    this.http.post('http://localhost:3000/api/offers', newOffer).subscribe({
+      next: () => {
+        this.loadSpecialOffers();
+      },
+      error: (err) => {
+        console.error('Error creating offer:', err);
+      }
+    });
+  }
+
+  deleteOffer(offerId: string): void {
+    this.http.delete(`http://localhost:3000/api/offers/${offerId}`).subscribe({
+      next: () => {
+        this.loadSpecialOffers();
+      },
+      error: (err) => {
+        console.error('Error deleting offer:', err);
+      }
+    });
+  }
+
+  getOrderStatusClass(status: string): string {
+    switch (status) {
+      case 'delivered': return 'status-delivered';
+      case 'sent': return 'status-sent';
+      default: return 'status-processing';
+    }
+  }
+
+  formatDate(dateString: string): string {
+    const date = new Date(dateString);
+    return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
   }
 }

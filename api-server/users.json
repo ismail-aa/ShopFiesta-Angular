@@ -96,19 +96,5 @@
     "password": "test4",
     "role": "client",
     "address": "nador,maroc"
-  },
-  {
-    "userId": "user-1750288270200",
-    "firstName": "albert",
-    "lastName": "einstein",
-    "birthDate": {
-      "day": 31,
-      "month": 12,
-      "year": 1903
-    },
-    "username": "cleverboy25",
-    "password": "cleverboy25",
-    "role": "gerant",
-    "address": "munich,germany"
   }
 ]

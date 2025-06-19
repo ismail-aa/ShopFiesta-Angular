@@ -10,6 +10,10 @@ app.use(express.json({ limit: '10mb' }));  // Increase from default ~100kb to 10
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 const USERS_FILE = path.join(__dirname, 'users.json');
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
+const ORDERS_FILE = path.join(__dirname, 'orders.json');
+let orders = fs.existsSync(ORDERS_FILE) ? JSON.parse(fs.readFileSync(ORDERS_FILE)) : {};
+const OFFERS_FILE = path.join(__dirname, 'offers.json');
+let offers = fs.existsSync(OFFERS_FILE) ? JSON.parse(fs.readFileSync(OFFERS_FILE)) : [];
 
 // Initialize with default products
 let products = [];
@@ -376,6 +380,108 @@ app.post('/api/checkout/:userId', (req, res) => {
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
+});
+
+// Special Offers Endpoints
+app.get('/api/offers', (req, res) => {
+  res.json(offers);
+});
+
+app.post('/api/offers', (req, res) => {
+  const newOffer = req.body;
+  offers.push(newOffer);
+  fs.writeFileSync(OFFERS_FILE, JSON.stringify(offers, null, 2));
+  res.status(201).json(newOffer);
+});
+
+app.delete('/api/offers/:id', (req, res) => {
+  const offerId = req.params.id;
+  offers = offers.filter(offer => offer.id !== offerId);
+  fs.writeFileSync(OFFERS_FILE, JSON.stringify(offers, null, 2));
+  res.json({ success: true });
+});
+
+// Order History Endpoints
+app.get('/api/orders/:userId', (req, res) => {
+  const userOrders = orders[req.params.userId] || [];
+  res.json(userOrders);
+});
+
+// Update checkout endpoint to save orders
+app.post('/api/checkout/:userId', (req, res) => {
+  const userId = req.params.userId;
+  const userCart = cart[userId] || [];
+  
+  try {
+    // Create order
+    const order = {
+      id: `order-${Date.now()}`,
+      date: new Date().toISOString(),
+      items: [...userCart],
+      status: 'processing',
+      deliveryDate: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toISOString() // 4 days from now
+    };
+
+    // Process stock
+    userCart.forEach(cartItem => {
+      const product = products.find(p => p._productID === cartItem.itemProduct._productID);
+      if (!product) throw new Error(`Product ${cartItem.itemProduct._productID} not found`);
+      if (product._productQuantity < cartItem.quantity) {
+        throw new Error(`Not enough stock for ${product._productTitle}`);
+      }
+      product._productQuantity -= cartItem.quantity;
+    });
+
+    // Save changes
+    if (!orders[userId]) orders[userId] = [];
+    orders[userId].push(order);
+    fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2));
+    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2));
+    delete cart[userId];
+    
+    res.json({ 
+      success: true,
+      orderId: order.id
+    });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Order tracking endpoint
+app.get('/api/orders/track/:orderId', (req, res) => {
+  const orderId = req.params.orderId;
+  let foundOrder = null;
+  
+  // Search through all users' orders
+  for (const userId in orders) {
+    const userOrders = orders[userId];
+    const order = userOrders.find(o => o.id === orderId);
+    if (order) {
+      foundOrder = order;
+      break;
+    }
+  }
+  
+  if (!foundOrder) {
+    return res.status(404).json({ error: 'Order not found' });
+  }
+  
+  // Calculate status based on delivery date
+  const deliveryDate = new Date(foundOrder.deliveryDate);
+  const today = new Date();
+  const timeDiff = deliveryDate.getTime() - today.getTime();
+  const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+  
+  if (daysDiff <= 0) {
+    foundOrder.status = 'delivered';
+  } else if (daysDiff <= 1) {
+    foundOrder.status = 'sent';
+  } else {
+    foundOrder.status = 'processing';
+  }
+  
+  res.json(foundOrder);
 });
 
 // Add logout endpoint

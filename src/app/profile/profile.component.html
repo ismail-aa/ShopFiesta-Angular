@@ -27,6 +27,12 @@
       (click)="setView('stock')">
       Stock Management
     </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin' || currentUser?.role === 'gerant'"
+      [class.active]="currentView === 'offers'" 
+      (click)="setView('offers')">
+      Special Offers
+    </button>
   </div>
 
   <div class="content">
@@ -66,13 +72,91 @@
     <!-- Tracking View (Placeholder) -->
     <div *ngIf="currentView === 'tracking'" class="tracking-view">
       <h2>Order Tracking</h2>
-      <p>This feature will display your current orders and delivery status.</p>
+      
+      <div class="track-order-form">
+        <input type="text" [(ngModel)]="orderTrackingId" placeholder="Enter your order ID">
+        <button (click)="trackOrder()">Track Order</button>
+      </div>
+      
+      <div *ngIf="trackedOrder" class="order-tracking-result">
+        <h3>Order #{{ trackedOrder.id }}</h3>
+        <div class="order-status">
+          <span [class]="getOrderStatusClass(trackedOrder.status)">
+            {{ trackedOrder.status | uppercase }}
+          </span>
+        </div>
+        <p>Estimated delivery: {{ formatDate(trackedOrder.deliveryDate) }}</p>
+        
+        <div class="order-items">
+          <h4>Items:</h4>
+          <div *ngFor="let item of trackedOrder.items" class="order-item">
+            <img [src]="item.itemProduct.imageUrl" alt="{{item.itemProduct._productTitle}}">
+            <div>
+              <p>{{ item.itemProduct._productTitle }}</p>
+              <p>Quantity: {{ item.quantity }}</p>
+              <p>Price: {{ item.itemProduct._prouctPrice }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- History View (Placeholder) -->
     <div *ngIf="currentView === 'history'" class="history-view">
       <h2>Purchase History</h2>
-      <p>This feature will display your purchase history.</p>
+      
+      <div *ngIf="purchaseHistory.length === 0" class="no-orders">
+        <p>You haven't made any purchases yet.</p>
+      </div>
+      
+      <div *ngFor="let order of purchaseHistory" class="order-card">
+        <div class="order-header">
+          <h3>Order #{{ order.id }}</h3>
+          <span class="order-date">{{ formatDate(order.date) }}</span>
+          <span [class]="getOrderStatusClass(order.status)">
+            {{ order.status | uppercase }}
+          </span>
+        </div>
+        
+        <div class="order-details">
+          <div *ngFor="let item of order.items" class="order-item">
+            <img [src]="item.itemProduct.imageUrl" alt="{{item.itemProduct._productTitle}}">
+            <div>
+              <p>{{ item.itemProduct._productTitle }}</p>
+              <p>Quantity: {{ item.quantity }}</p>
+              <p>Price: {{ item.itemProduct._prouctPrice }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="order-footer">
+          <button (click)="orderTrackingId = order.id; trackOrder()">
+            Track This Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Offers View -->
+    <div *ngIf="currentView === 'offers'" class="offers-view">
+      <h2>Special Offers Management</h2>
+      
+      <button class="create-offer-btn" (click)="createOffer()">
+        Create New Offer
+      </button>
+      
+      <div *ngFor="let offer of specialOffers" class="offer-card">
+        <h3>{{ offer.title }}</h3>
+        <p>{{ offer.description }}</p>
+        <p class="offer-discount">Discount: {{ offer.discount }}</p>
+        <p class="offer-valid">Valid until: {{ formatDate(offer.validUntil) }}</p>
+        
+        <div class="offer-actions">
+          <button class="delete-offer-btn" (click)="deleteOffer(offer.id)">
+            Delete Offer
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Stock Management View -->
