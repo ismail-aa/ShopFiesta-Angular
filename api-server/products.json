@@ -1,0 +1,42 @@
+[
+  {
+    "_productID": "TAB001",
+    "_productTitle": "Tablette SAM 12 Pouce",
+    "imageUrl": "assets/images/tablet.jpg",
+    "_productCategory": "Tablette",
+    "_prouctPrice": "2334 DHS",
+    "_productQuantity": 15
+  },
+  {
+    "_productID": "PHN001",
+    "_productTitle": "IPHONE 14 PRO",
+    "imageUrl": "assets/images/iphone.jpg",
+    "_productCategory": "Iphone",
+    "_prouctPrice": "13000 DHS",
+    "_productQuantity": 5
+  },
+  {
+    "_productID": "TV001",
+    "_productTitle": "SMART TV 42 P",
+    "imageUrl": "assets/images/tv.jpg",
+    "_productCategory": "TV",
+    "_prouctPrice": "4000 DHS",
+    "_productQuantity": 20
+  },
+  {
+    "_productID": "LAP001",
+    "_productTitle": "Laptop Dell XPS",
+    "imageUrl": "assets/images/laptop.jpg",
+    "_productCategory": "Laptop",
+    "_prouctPrice": "9000 DHS",
+    "_productQuantity": 5
+  },
+  {
+    "_productID": "HP001",
+    "_productTitle": "Wireless Headphones",
+    "imageUrl": "assets/images/headphone.jpg",
+    "_productCategory": "Headphones",
+    "_prouctPrice": "500 DHS",
+    "_productQuantity": 0
+  }
+]

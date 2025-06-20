@@ -1,59 +1,17 @@
-class User {
-    // readonly permet d’empêcher les assignations en dehors du constructeur.
-    private _firstName: String = "";
-    public get firstName(): String {
-        return this._firstName;
-    }
-    public set firstName(value: String) {
-        this._firstName = value;
-    }
+export class User {
+  constructor(
+    public username: string,
+    public password: string,
+    public firstName: string,
+    public lastName: string,
+    public birthDate: { day: number; month: number; year: number },
+    public role: 'admin' | 'gerant' | 'client',
+    public address: string
+  ) {}
 
-    private _lastName?: String | undefined = "";
-    public get lastName(): String | undefined {
-        return this._lastName;
-    }
-    public set lastName(value: String | undefined) {
-        this._lastName = value;
-    }
-
-    private _age?: Number | undefined;
-    public get age(): Number | undefined {
-        return this._age;
-    }
-    public set age(value: Number | undefined) {
-        this._age = value;
-    }
-
-    private _userType: userType = userType.Guest;
-    public get userType(): userType {
-        return this._userType;
-    }
-    public set userType(value: userType) {
-        this._userType = value;
-    }
-
-    constructor(readonly userId: String){
-        
-    }
-
-    public fullName(): String{
-        return this.firstName + " " + this.lastName
-    }
-
-    public greetUser(){
-        return this.userType.toString() + "\nHello "+ this.fullName()
-    }
-}
-
-enum userType {
-    Admin = "Admin",
-    Member = "Member",
-    Guest = "Guest"
+  // For API responses (without password)
+  public toAuthJSON() {
+    const { password, ...userData } = this;
+    return userData;
   }
-
-  let user: User = new User("APLLLK");
-  user.lastName = "Chaimae"
-  user.firstName = "Angular"
-  
-  console.log(user.greetUser())
-
+}

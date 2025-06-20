@@ -1,0 +1,378 @@
+<div class="profile-container">
+  <div class="sidebar">
+    <button 
+      [class.active]="currentView === 'infos'" 
+      (click)="setView('infos')" i18n>
+      My Infos
+    </button>
+    <button 
+      [class.active]="currentView === 'tracking'" 
+      (click)="setView('tracking')" i18n>
+      Order Tracking
+    </button>
+    <button 
+      [class.active]="currentView === 'history'" 
+      (click)="setView('history')" i18n>
+      Purchase History
+    </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin'"
+      [class.active]="currentView === 'users'" 
+      (click)="setView('users')" i18n>
+      Users Management
+    </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin' || currentUser?.role === 'gerant'"
+      [class.active]="currentView === 'stock'" 
+      (click)="setView('stock')" i18n>
+      Stock Management
+    </button>
+    <button 
+      *ngIf="currentUser?.role === 'admin' || currentUser?.role === 'gerant'"
+      [class.active]="currentView === 'offers'" 
+      (click)="setView('offers')" i18n>
+      Special Offers
+    </button>
+  </div>
+
+  <div class="content">
+    <div *ngIf="isLoading" class="loading" i18n>Loading user data...</div>
+
+    <!-- Infos View -->
+    <div *ngIf="!isLoading && currentView === 'infos'" class="infos-view">
+      <h2 i18n>My Profile Information</h2>
+      <div class="user-details">
+        <div class="detail">
+          <span class="label" i18n>First Name :</span>
+          <span class="value">{{ currentUser.firstName }}</span>
+        </div>
+        <div class="detail">
+          <span class="label" i18n>Last Name :</span>
+          <span class="value">{{ currentUser.lastName }}</span>
+        </div>
+        <div class="detail">
+          <span class="label" i18n>Birth Date :</span>
+          <span class="value">{{ getFormattedBirthDate(currentUser.birthDate) }}</span>
+        </div>
+        <div class="detail" i18n>
+          <span class="label">Username :</span>
+          <span class="value">{{ currentUser.username }}</span>
+        </div>
+        <div class="detail">
+          <span class="label" i18n>Address :</span>
+          <span class="value">{{ currentUser.address || 'Not specified' }}</span>
+        </div>
+        <div class="detail">
+          <span class="label" i18n>Account Type :</span>
+          <span class="value">{{ currentUser.role | titlecase }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking View (Placeholder) -->
+    <div *ngIf="currentView === 'tracking'" class="tracking-view">
+      <h2 i18n>Order Tracking</h2>
+      
+      <div class="track-order-form">
+        <input type="text" [(ngModel)]="orderTrackingId" placeholder="Enter your order ID" i18n>
+        <button (click)="trackOrder()" i18n>Track Order</button>
+      </div>
+      
+      <div *ngIf="trackedOrder" class="order-tracking-result">
+        <h3 i18n>Order #{{ trackedOrder.id }}</h3>
+        <div class="order-status">
+          <span [class]="getOrderStatusClass(trackedOrder.status)">
+            {{ trackedOrder.status | uppercase }}
+          </span>
+        </div>
+        <p i18n>Estimated delivery: {{ formatDate(trackedOrder.deliveryDate) }}</p>
+        
+        <div class="order-items">
+          <h4 i18n>Items:</h4>
+          <div *ngFor="let item of trackedOrder.items" class="order-item">
+            <img [src]="item.itemProduct.imageUrl" alt="{{item.itemProduct._productTitle}}">
+            <div>
+              <p>{{ item.itemProduct._productTitle }}</p>
+              <p i18n>Quantity: {{ item.quantity }}</p>
+              <p i18n>Price: {{ item.itemProduct._prouctPrice }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History View (Placeholder) -->
+    <div *ngIf="currentView === 'history'" class="history-view">
+      <h2 i18n>Purchase History</h2>
+      
+      <div *ngIf="purchaseHistory.length === 0" class="no-orders">
+        <p i18n>You haven't made any purchases yet.</p>
+      </div>
+      
+      <div *ngFor="let order of purchaseHistory" class="order-card">
+        <div class="order-header">
+          <h3 i18n>Order #{{ order.id }}</h3>
+          <span class="order-date">{{ formatDate(order.date) }}</span>
+          <span [class]="getOrderStatusClass(order.status)" i18n>
+            {{ order.status | uppercase }}
+          </span>
+        </div>
+        
+        <div class="order-details">
+          <div *ngFor="let item of order.items" class="order-item">
+            <img [src]="item.itemProduct.imageUrl" alt="{{item.itemProduct._productTitle}}">
+            <div>
+              <p>{{ item.itemProduct._productTitle }}</p>
+              <p i18n>Quantity: {{ item.quantity }}</p>
+              <p i18n>Price: {{ item.itemProduct._prouctPrice }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="order-footer">
+          <button (click)="orderTrackingId = order.id; trackOrder()" i18n>
+            Track This Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Offers View -->
+    <div *ngIf="currentView === 'offers'" class="offers-view">
+      <h2 i18n>Special Offers Management</h2>
+      
+      <button class="create-offer-btn" (click)="createOffer()" i18n>
+        Create New Offer
+      </button>
+      
+      <div *ngFor="let offer of specialOffers" class="offer-card">
+        <h3>{{ offer.title }}</h3>
+        <p>{{ offer.description }}</p>
+        <p class="offer-discount" i18n>Discount: {{ offer.discount }}</p>
+        <p class="offer-valid" i18n>Valid until: {{ formatDate(offer.validUntil) }}</p>
+        
+        <div class="offer-actions">
+          <button class="delete-offer-btn" (click)="deleteOffer(offer.id)" i18n>
+            Delete Offer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stock Management View -->
+    <div *ngIf="currentView === 'stock'" class="stock-view">
+      <h2 i18n>Stock Management</h2>
+      
+      <div class="stock-management-actions">
+        <div class="search-bar">
+          <input type="text" [(ngModel)]="productSearchTerm" 
+                placeholder="Search products..." (input)="searchProducts()" i18n>
+          <button (click)="searchProducts()" i18n>Search</button>
+        </div>
+        
+        <div class="stock-filter">
+          <label>
+            <input type="checkbox" [(ngModel)]="showLowStockOnly" (change)="loadAllProducts()" i18n>
+            Show low stock only (≤ {{lowStockThreshold}})
+          </label>
+          <button class="add-product-btn" (click)="isEditingProduct = true; editedProduct = null" i18n>
+            Add New Product
+          </button>
+        </div>
+    </div>
+
+  <!-- Product Edit/Create Form -->
+  <div *ngIf="isEditingProduct" class="product-form">
+    <h3 i18n>{{ editedProduct ? 'Edit Product' : 'Create New Product' }}</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label i18n>Product ID</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productID" 
+               [disabled]="!!editedProduct" title="_productID" required>
+      </div>
+      <div class="form-group">
+        <label i18n>Product Title</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productTitle" title="_productTitle" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label i18n>Product Image</label>
+        <div class="image-upload-container">
+          <input type="file" (change)="onFileSelected($event)" title="imageUrl" accept="image/*">
+          <button *ngIf="selectedFile" (click)="uploadImage()" [disabled]="uploadingImage" i18n>
+            {{ uploadingImage ? 'Uploading...' : 'Upload Image' }}
+          </button>
+          <div *ngIf="(editedProduct || newProduct).imageUrl" class="image-preview">
+            <img [src]="(editedProduct || newProduct).imageUrl" alt="Preview">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label i18n>Category</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._productCategory" title="_productCategory" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label i18n>Price</label>
+        <input [(ngModel)]="(editedProduct || newProduct)._prouctPrice" title="_prouctPrice" required>
+      </div>
+      <div class="form-group">
+        <label i18n>Quantity</label>
+        <input type="number" [(ngModel)]="(editedProduct || newProduct)._productQuantity" 
+               min="0" title="_productQuantity" required>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button (click)="editedProduct ? saveProduct() : createProduct()" i18n>
+        {{ editedProduct ? 'Update' : 'Create' }}
+      </button>
+      <button class="cancel-btn" (click)="cancelEditProduct()" i18n>Cancel</button>
+    </div>
+  </div>
+
+  <!-- Products List -->
+  <div class="products-list">
+    <div class="product-card" *ngFor="let product of showLowStockOnly ? lowStockProducts : allProducts">
+      <div class="product-image">
+        <img [src]="product.imageUrl" alt="{{product._productTitle}}">
+      </div>
+      <div class="product-info">
+        <h4>{{ product._productTitle }}</h4>
+        <p i18n><strong>ID:</strong> {{ product._productID }}</p>
+        <p i18n><strong>Category:</strong> {{ product._productCategory }}</p>
+        <p i18n><strong>Price:</strong> {{ product._prouctPrice }}</p>
+        <p [class.low-stock]="product._productQuantity <= lowStockThreshold" 
+          [class.out-of-stock]="product._productQuantity === 0" i18n>
+          <strong>Quantity:</strong> {{ product._productQuantity }}
+          <span *ngIf="product._productQuantity <= lowStockThreshold && product._productQuantity > 0" 
+                class="stock-warning">(Low Stock!)</span>
+          <span *ngIf="product._productQuantity === 0" class="stock-warning">(Out of Stock!)</span>
+        </p>
+      </div>
+      <div class="product-actions">
+      <button (click)="startEditProduct(product)" class="edit-btn" i18n>Edit</button>
+      <button class="delete-btn" 
+              (click)="deleteProduct(product._productID)"
+              [disabled]="product._productQuantity === 0" i18n>
+        Delete
+      </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Users Management View (Placeholder) -->
+    <div *ngIf="currentView === 'users'" class="users-view">
+  <h2 i18n>Users Management</h2>
+  
+  <div class="user-management-actions">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchTerm" 
+             placeholder="Search users..." (input)="searchUsers()">
+      <button (click)="searchUsers()" i18n>Search</button>
+    </div>
+    
+    <button class="add-user-btn" (click)="isEditing = true; editedUser = null" i18n>
+      Add New User
+    </button>
+  </div>
+
+  <!-- User Edit/Create Form -->
+  <div *ngIf="isEditing" class="user-form">
+    <h3 i18n>{{ editedUser ? 'Edit User' : 'Create New User' }}</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label i18n>First Name</label>
+        <input [(ngModel)]="(editedUser || newUser).firstName" title="firstname" required>
+      </div>
+      <div class="form-group">
+        <label i18n>Last Name</label>
+        <input [(ngModel)]="(editedUser || newUser).lastName" title="lastName" required>
+      </div>
+    </div>
+    
+    <div class="form-row">
+  <div class="form-group">
+    <label i18n>Username</label>
+    <input [(ngModel)]="(editedUser || newUser).username" title="username" required>
+  </div>
+  <div class="form-group">
+    <label i18n>Password</label>
+    <div class="password-toggle">
+      <input [type]="showPassword ? 'text' : 'password'" 
+             [(ngModel)]="(editedUser || newUser).password" 
+             title="password" 
+             [required]="!editedUser">
+      <span class="toggle-icon" (click)="showPassword = !showPassword">
+        <a *ngIf="!showPassword" class="eye-icon">👁️</a>
+        <a *ngIf="showPassword" class="eye-slash-icon">🙈</a>
+      </span>
+    </div>
+  </div>
+</div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label i18n>Role</label>
+        <select [(ngModel)]="(editedUser || newUser).role" title="role" required>
+          <option value="admin">Admin</option>
+          <option value="gerant">Gerant</option>
+          <option value="client">Client</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label i18n>Address</label>
+        <input [(ngModel)]="(editedUser || newUser).address" title="address">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label i18n>Birth Date</label>
+      <div class="birth-date-inputs">
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.day" 
+               placeholder="Day" min="1" max="31" required>
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.month" 
+               placeholder="Month" min="1" max="12" required>
+        <input type="number" [(ngModel)]="(editedUser || newUser).birthDate.year" 
+               placeholder="Year" required>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button (click)="editedUser ? saveUser() : createUser()" i18n>
+        {{ editedUser ? 'Update' : 'Create' }}
+      </button>
+      <button class="cancel-btn" (click)="cancelEdit()" i18n>Cancel</button>
+    </div>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list">
+    <div class="user-card" *ngFor="let user of allUsers">
+      <div class="user-info">
+        <h4>{{ user.firstName }} {{ user.lastName }}</h4>
+        <p i18n><strong>Username:</strong> {{ user.username }}</p>
+        <p i18n><strong>Role:</strong> {{ user.role | titlecase }}</p>
+        <p i18n><strong>Birth Date:</strong> {{ getFormattedBirthDate(user.birthDate) }}</p>
+        <p i18n><strong>Address:</strong> {{ user.address || 'Not specified' }}</p>
+      </div>
+      <div class="user-actions">
+        <button (click)="startEdit(user)" i18n>Edit</button>
+        <button class="delete-btn" 
+                (click)="deleteUser(user.userId)"
+                [disabled]="user.userId === currentUser.userId" i18n>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>

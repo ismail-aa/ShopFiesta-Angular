@@ -1,92 +1,60 @@
 import { Product } from "./Product";
 import { ShoppingCartItem } from "./ShoppingCartItem";
 
-class ShoppingCart {
-    itemsProduct: Array<ShoppingCartItem>;
-    total: number;
+export class ShoppingCart {
+  items: ShoppingCartItem[] = [];
+  private _total: number = 0;
 
-    constructor(){
-        this.itemsProduct = new Array()
-        this.total = 0
+  constructor(items?: ShoppingCartItem[]) {
+    this.items = items || [];
+    this.calculateTotal();
+  }
+
+  get total(): number {
+    return this._total;
+  }
+
+  addItem(item: ShoppingCartItem): void {
+    const existingItem = this.items.find(x => 
+      x.itemProduct.productID === item.itemProduct.productID
+    );
+
+    if (!existingItem) {
+      this.items.push(item);
+    } else {
+      existingItem.addQuantity(item.quantity);
     }
+    this.calculateTotal();
+  }
 
-    public addItem(shoppingCartItem: ShoppingCartItem){
-        let elem : ShoppingCartItem | undefined = this.itemsProduct.find(x => x.itemProduct.productID == shoppingCartItem.itemProduct.productID)
+  removeItem(productId: string, quantity: number = 1): void {
+    const itemIndex = this.items.findIndex(x => 
+      x.itemProduct.productID === productId
+    );
 
-        
-        if(elem == undefined){
-        
-            this.itemsProduct.push(shoppingCartItem)
-        } else {
-            //let currentShoppingCartItem = this.itemsProduct[index]
-            elem.addProduct(shoppingCartItem)
-        }
+    if (itemIndex !== -1) {
+      const item = this.items[itemIndex];
+      item.subtractQuantity(quantity);
+      
+      if (item.quantity <= 0) {
+        this.items.splice(itemIndex, 1);
+      }
     }
+    this.calculateTotal();
+  }
 
-    public removeItem(shoppingCartItem: ShoppingCartItem){
-        let elem : ShoppingCartItem | undefined = this.itemsProduct.find(x => x.itemProduct.productID == shoppingCartItem.itemProduct.productID)
-        if(elem != undefined){
-        
-            elem.subtractProduct(shoppingCartItem)
-            if(elem.quantity == 0){
-                this.itemsProduct.splice(this.itemsProduct.indexOf(shoppingCartItem), 1)
-            }
-        }
-    }
+  clearCart(): void {
+    this.items = [];
+    this._total = 0;
+  }
 
-     
+  public calculateTotal(): void {
+    this._total = this.items.reduce((sum, item) => {
+      return sum + item.totalPrice;
+    }, 0);
+  }
 
-    public getItems(){
-        for(var index in this.itemsProduct){ 
-            console.log("\n\n"  + this.itemsProduct[index].displayProduct() +"\n"); 
-        }
-    }
+  getItemCount(): number {
+    return this.items.reduce((count, item) => count + item.quantity, 0);
+  }
 }
-
-/*
-let productOne = new Product("REFAZER")
-productOne.productTitle = "Tablette SAM 12 Pouce"
-productOne.prouctPrice = "2334 DH"
-
-let productTwo = new Product("ARRR")
-productTwo.productTitle = "IPHONE 14 PRO"
-productTwo.prouctPrice = "13000 DH"
-
-let productThree= new Product("OOPPP")
-productThree.productTitle = "SMART TV 42 P"
-productThree.prouctPrice = "4000 DH"
-
-let productFour= new Product("REFAZER")
-productFour.productTitle = "Tablette SAM 12 Pouce"
-productFour.prouctPrice = "2334 DH"
-
-let productFive = new Product("ARRR")
-productFive.productTitle = "IPHONE 14 PRO"
-productFive.prouctPrice = "13000 DH"
-
-let shoppingCartItemOne = new ShoppingCartItem(productOne)
-let shoppingCartItemTwo = new ShoppingCartItem(productTwo)
-let shoppingCartItemThree = new ShoppingCartItem(productThree)
-let shoppingCartItemFour = new ShoppingCartItem(productFour)
-let shoppingCartItemFive = new ShoppingCartItem(productFive)
-
-
-let shoppingCart = new ShoppingCart()
-
-
-shoppingCart.addItem(shoppingCartItemOne)
-shoppingCart.addItem(shoppingCartItemTwo)
-shoppingCart.addItem(shoppingCartItemThree)
-shoppingCart.addItem(shoppingCartItemFour)
-shoppingCart.addItem(shoppingCartItemFive)
-
-
-console.log(shoppingCart.getItems())
-
-shoppingCart.removeItem(shoppingCartItemFive)
-shoppingCart.removeItem(shoppingCartItemThree)
-shoppingCart.removeItem(shoppingCartItemFive)
-
-console.log(".....After supression......")
-
-console.log(shoppingCart.getItems())*/

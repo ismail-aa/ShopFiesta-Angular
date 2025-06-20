@@ -1,0 +1,63 @@
+<div class="register-container">
+  <h2 i18n>Register</h2>
+  
+  <form (ngSubmit)="onSubmit()" class="register-form">
+    <!-- First Name & Last Name on same line -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName" i18n>First Name</label>
+        <input type="text" id="firstName" name="firstName" 
+               [(ngModel)]="form.firstName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="lastName" i18n>Last Name</label>
+        <input type="text" id="lastName" name="lastName" 
+               [(ngModel)]="form.lastName" required>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label i18n>Birth Date</label>
+      <div class="birth-date-inputs">
+        <input type="number" [(ngModel)]="form.birthDate.day" 
+               name="day" placeholder="Day" min="1" max="31" required>
+        <input type="number" [(ngModel)]="form.birthDate.month" 
+               name="month" placeholder="Month" min="1" max="12" required>
+        <input type="number" [(ngModel)]="form.birthDate.year" 
+               name="year" placeholder="Year" required>
+      </div>
+    </div>
+    
+    <!-- Username & Password on same line -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="username" i18n>Username</label>
+        <input type="text" id="username" name="username" 
+               [(ngModel)]="form.username" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password" i18n>Password</label>
+        <input type="password" id="password" name="password" 
+               [(ngModel)]="form.password" required>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="address" i18n>Address</label>
+      <input type="text" id="address" name="address" 
+             [(ngModel)]="form.address">
+    </div>
+    
+    <div *ngIf="errorMessage" class="error-message" i18n>
+      {{ errorMessage }}
+    </div>
+    
+    <button type="submit" class="submit-btn" i18n>Register</button>
+    
+    <div class="login-link" i18n>
+      Already have an account? <a routerLink="/signin" routerLinkActive="active">Sign in</a>
+    </div>
+  </form>
+</div>

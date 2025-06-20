@@ -1,0 +1,52 @@
+<div class="cart-container">
+  <h2 i18n>Your Shopping Cart</h2>
+  
+  <div *ngIf="isLoading" class="loading" i18n>Loading your cart...</div>
+  
+  <div *ngIf="!isLoading">
+    <div *ngIf="isCartEmpty" class="empty-cart">
+      <p i18n>Your cart is empty</p>
+      <a routerLink="/home" routerLinkActive="active" class="continue-shopping" i18n>Continue Shopping</a>
+    </div>
+
+    <div *ngIf="!isCartEmpty" class="cart-items">
+      <div *ngFor="let item of cart.items" class="cart-item">
+        <div class="item-image">
+          <img [src]="item.itemProduct.image" title="image" [alt]="item.itemProduct.productTitle"> <!-- Changed to use getter -->
+        </div>
+        <div class="item-details">
+          <h3>{{item.itemProduct.productTitle}}</h3> <!-- Changed to use getter -->
+          <p class="price">{{item.itemProduct.prouctPrice}}</p> <!-- Changed to use getter -->
+          <div class="quantity-controls">
+            <button (click)="updateQuantity(item, -1)">-</button>
+            <span>{{item.quantity}}</span>
+            <button (click)="updateQuantity(item, 1)">+</button>
+          </div>
+          <p class="item-total">{{item.totalPrice | number:'1.2-2'}} DHS</p> <!-- Added number pipe for formatting -->
+        </div>
+        <button class="remove-btn" (click)="removeItem(item.itemProduct.productID.toString())" i18n> <!-- Changed to use getter -->
+          Remove
+        </button>
+      </div>
+
+      <div class="cart-summary">
+        <h3 i18n>Order Summary</h3>
+        <div class="summary-row">
+          <span i18n>Items :</span>
+          <span>{{cart.items.length}}</span>
+        </div>
+        <div class="summary-row">
+          <span i18n>Total Quantity :</span>
+          <span>{{cart.getItemCount()}}</span>
+        </div>
+        <div class="summary-row total">
+            <span i18n>Total :</span>
+            <span class="total-price">{{cart.total | number:'1.2-2'}} DHS</span>
+        </div>
+        <button class="checkout-btn" (click)="checkout()" i18n>
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
