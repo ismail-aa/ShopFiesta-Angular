@@ -3,197 +3,861 @@
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="2821179408673282599" datatype="html">
-        <source>Page D'Acceuil</source>
+        <source>Home</source>
+        <target>Accueil</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
           <context context-type="linenumber">4,5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4588618843305891254" datatype="html">
-        <source>Catalogue</source>
+        <source>Catalog</source>
+        <target>Catalogue</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
           <context context-type="linenumber">5,6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="840692109692540367" datatype="html">
-        <source>Authentification</source>
+        <source>Sign In</source>
+        <target>S'authentifier</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
           <context context-type="linenumber">6,7</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
+          <context context-type="sourcefile">src/app/modules/signin/signin.component.html</context>
           <context context-type="linenumber">2,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/signin/signin.component.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3301086086650990787" datatype="html">
+        <source>Register</source>
+        <target>S'inscrire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">57,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4915431133669985304" datatype="html">
+        <source>Profile</source>
+        <target>Profil</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3684585748145204030" datatype="html">
+        <source>Panier (<x id="INTERPOLATION" equiv-text="{{ cartCount$ | async }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="759687838251957893" datatype="html">
+        <source>Contact Us</source>
+        <target>Contacter Nous</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/contactus/contactus.component.html</context>
+          <context context-type="linenumber">2,3</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1508360077509459157" datatype="html">
-        <source> Bienvenue, <x id="INTERPOLATION" equiv-text="{{ currentUser.username }}"/> - Temps du Login : <x id="INTERPOLATION_1" equiv-text="{{ loginTime | date:&apos;medium&apos; }}"/> <x id="START_TAG_BUTTON" ctype="x-button" equiv-text="&lt;button (click)=&quot;logout()&quot; class=&quot;logout-btn&quot;&gt;"/>Déconnexion<x id="CLOSE_TAG_BUTTON" ctype="x-button" equiv-text="&lt;/button&gt;"/></source>
+        <source> Bienvenue, <x id="INTERPOLATION" equiv-text="{{ currentUser.username }}"/> - Temps Du Login : <x id="INTERPOLATION_1" equiv-text="{{ loginTime | date:&apos;medium&apos; }}"/> <x id="START_TAG_BUTTON" ctype="x-button" equiv-text="&lt;button (click)=&quot;logout()&quot; class=&quot;logout-btn&quot;&gt;"/>Déconnexion<x id="CLOSE_TAG_BUTTON" ctype="x-button" equiv-text="&lt;/button&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
-          <context context-type="linenumber">8,11</context>
+          <context context-type="linenumber">12,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2083745118989419055" datatype="html">
+        <source>Your Shopping Cart</source>
+        <target>Votre Panier de Shopping</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1413017142142557558" datatype="html">
+        <source>Loading your cart...</source>
+        <target>Chargement de Votre Panier</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7899540294200899574" datatype="html">
+        <source>Your cart is empty</source>
+        <target>Votre Panier Est Vide</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1690377310713451357" datatype="html">
+        <source>Continue Shopping</source>
+        <target>Continuez Votre Shopping</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8212177249756365917" datatype="html">
+        <source> Remove </source>
+        <target> Supprimer </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8370146344915267681" datatype="html">
+        <source>Order Summary</source>
+        <target>Récapitulatif De Votre Commande</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6182559815278303469" datatype="html">
+        <source>Items :</source>
+        <target>Articles</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4640289202954928653" datatype="html">
+        <source>Total Quantity :</source>
+        <target>Quantité Total</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4602896896635567393" datatype="html">
+        <source>Total :</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7410500847604258192" datatype="html">
+        <source> Proceed to Checkout </source>
+        <target>Proceder à L'Achat</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/cart/cart.component.html</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2413332012065273527" datatype="html">
-        <source>Catalogue des Produits</source>
+        <source>Product Catalog</source>
+        <target>Catalogue Des Produits</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">2,4</context>
         </context-group>
       </trans-unit>
       <trans-unit id="187187500641108332" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ product.prouctPrice }}"/></source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">12,13</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">13,14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">37,38</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">38,39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">288,290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5369973627427430519" datatype="html">
         <source> Disponible: <x id="INTERPOLATION" equiv-text="{{ product.productQuantity }}"/> </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">15,17</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">40,42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7708270344948043036" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ selectedProduct === product ? &apos;Close&apos; : &apos;Details&apos; }}"/> </source>
+        <source> <x id="INTERPOLATION" equiv-text="{{ selectedProduct === product ? &apos;Fermer&apos; : &apos;Détails&apos; }}"/> </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">19,20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">22,24</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/product-details/product-details.component.html</context>
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
           <context context-type="linenumber">35,37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">117,118</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">206,207</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">233,234</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">350,351</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/signin/signin.component.html</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1358803443456357055" datatype="html">
-        <source>Ajouter au Panier</source>
+        <source>Add to Cart</source>
+        <target>Ajouter Au Panier</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalog/catalog.component.html</context>
+          <context context-type="sourcefile">src/app/modules/catalog/catalog.component.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3985469942789996570" datatype="html">
+        <source> If you encounter any issues or would like to communicate with us about anything, please contact us through our email: </source>
+        <target>Si vous rencontrez des problèmes ou si vous souhaitez communiquer avec nous à propos de quoi que ce soit, veuillez nous contacter par e-mail :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/contactus/contactus.component.html</context>
+          <context context-type="linenumber">4,6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4079310934114135847" datatype="html">
         <source> Bienvenue, <x id="INTERPOLATION" equiv-text="{{ currentUser.username }}"/>! Bon shopping!
 </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">2,5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4095719924885338783" datatype="html">
-        <source>Filtrer par Categorie</source>
+        <source>Filter by Category</source>
+        <target>Filtrer Par Catégorie</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5198842371259595816" datatype="html">
-        <source> Tous les Produits </source>
+        <source> All Products </source>
+        <target>Tous Les Produits</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4423253549935469768" datatype="html">
-        <source> Détails </source>
+        <source> Details </source>
+        <target> Détails </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5115774005149751168" datatype="html">
-        <source> Pas de Produits dans cette Categorie. Rien dans le stock ! </source>
+        <source> No available products in this category. Out of stock ! </source>
+        <target>Pas De Produits Disponibles Dans Cette Catégorie. Le Stock Est Vide !</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/home/home.component.html</context>
+          <context context-type="sourcefile">src/app/modules/home/home.component.html</context>
           <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8845721217087158401" datatype="html">
-        <source>ID Produit:</source>
+      <trans-unit id="4069580679071929568" datatype="html">
+        <source>Loading product details...</source>
+        <target>Chargement Des Détails Du Produit</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/product-details/product-details.component.html</context>
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8845721217087158401" datatype="html">
+        <source>Product ID:</source>
+        <target>ID Produit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
           <context context-type="linenumber">17,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2160195252594102717" datatype="html">
-        <source>Prix:</source>
+        <source>Price:</source>
+        <target>Prix:</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/product-details/product-details.component.html</context>
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7501118874506324997" datatype="html">
-        <source>Categorie:</source>
+        <source>Category:</source>
+        <target>Catégorie:</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/product-details/product-details.component.html</context>
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
           <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4985453883201246866" datatype="html">
-        <source>Disponible:</source>
+        <source>Available:</source>
+        <target>Disponible:</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/product-details/product-details.component.html</context>
+          <context context-type="sourcefile">src/app/modules/product-details/product-details.component.html</context>
           <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5248717555542428023" datatype="html">
-        <source>Nom D'Utilisateur</source>
+      <trans-unit id="7440368617992284143" datatype="html">
+        <source> My Infos </source>
+        <target> Mes Infos </target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2242868655146888927" datatype="html">
+        <source> Order Tracking </source>
+        <target> Suivi Des Commandes </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7855043521304427866" datatype="html">
+        <source> Purchase History </source>
+        <target> Historique D'Achats</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4303025172810254586" datatype="html">
+        <source> Users Management </source>
+        <target> Gestion Des Utilisateurs </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4051441037861237245" datatype="html">
+        <source> Stock Management </source>
+        <target> Gestion Du Stock </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2570343505760638361" datatype="html">
+        <source> Special Offers </source>
+        <target> Offres Speciales </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">34,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7151789623531412312" datatype="html">
+        <source>Loading user data...</source>
+        <target>Chargement Des Données De L'Utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="822875030977941400" datatype="html">
+        <source>My Profile Information</source>
+        <target>Informations De Mon Profil</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5528150021089256135" datatype="html">
+        <source>First Name :</source>
+        <target>Prénom :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="66129221622542684" datatype="html">
+        <source>Last Name :</source>
+        <target>Nom :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">50,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5240641036182306622" datatype="html">
+        <source>Birth Date :</source>
+        <target>Date De Naissance :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3602126236700208179" datatype="html">
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;label&quot;&gt;"/>Nom D'Utilisateur :<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="START_TAG_SPAN_1" ctype="x-span_1" equiv-text="&lt;span class=&quot;value&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ currentUser.username }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">58,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6085154388105482815" datatype="html">
+        <source>Address :</source>
+        <target>Adresse :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1376903824562776822" datatype="html">
+        <source>Account Type :</source>
+        <target>Type De Compte :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">66,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2377338587790685318" datatype="html">
+        <source>Order Tracking</source>
+        <target>Suivi Des Commandes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7177515414728357852" datatype="html">
+        <source>Track Order</source>
+        <target>Suivre La Commande</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7620020792917227722" datatype="html">
+        <source>Commande #<x id="INTERPOLATION" equiv-text="{{ trackedOrder.id }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">114,115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5487316055244788128" datatype="html">
+        <source>Estimation De Livraison: <x id="INTERPOLATION" equiv-text="{{ formatDate(trackedOrder.deliveryDate) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">88,90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5963366006694393726" datatype="html">
+        <source>Items:</source>
+        <target>Articles:</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8121541100768866697" datatype="html">
+        <source>Quantité: <x id="INTERPOLATION" equiv-text="{{ item.quantity }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">96,97</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">126,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5696244706071223399" datatype="html">
+        <source>Prix: <x id="INTERPOLATION" equiv-text="{{ item.itemProduct._prouctPrice }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">97,98</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">127,128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8662631387501658754" datatype="html">
+        <source>Purchase History</source>
+        <target>Historique D'Achats</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">106,107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3907117270281764326" datatype="html">
+        <source>You haven&apos;t made any purchases yet.</source>
+        <target>Vous N'Avez Pas Fait D'Achat</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6455309838551353207" datatype="html">
+        <source> Track This Order </source>
+        <target>Suivre Cette Commande</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1614635759812388738" datatype="html">
+        <source>Special Offers Management</source>
+        <target>Gestion Des Offres Speciales</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">142,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8004314956703860406" datatype="html">
+        <source> Create New Offer </source>
+        <target> Créer Une Nouvelle Offre </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">145,146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5995120445278522307" datatype="html">
+        <source>Réduction: <x id="INTERPOLATION" equiv-text="{{ offer.discount }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">151,152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2285771616418534325" datatype="html">
+        <source>Valide Jusqu'à: <x id="INTERPOLATION" equiv-text="{{ formatDate(offer.validUntil) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">152,154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2474825651898731497" datatype="html">
+        <source> Delete Offer </source>
+        <target> Supprimer L'Offre</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="310992146655052437" datatype="html">
+        <source>Stock Management</source>
+        <target>Gestion Du Stock</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">164,165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4580988005648117665" datatype="html">
+        <source>Search</source>
+        <target>Chercher</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">170,171</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">278,279</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2737364150134706366" datatype="html">
+        <source> Add New Product </source>
+        <target>Ajouter Un Nouveau Produit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="991828318697296422" datatype="html">
+        <source>Product ID</source>
+        <target>ID Produit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">190,191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6516989012970314880" datatype="html">
+        <source>Product Title</source>
+        <target>Titre Produit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">195,196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2546332905819325436" datatype="html">
+        <source>Product Image</source>
+        <target>Image Produit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">202,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1806667489382256324" datatype="html">
+        <source>Category</source>
+        <target>Catégorie</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">214,215</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8894377483833272091" datatype="html">
+        <source>Price</source>
+        <target>Prix</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">221,222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6762504134540024018" datatype="html">
+        <source>Quantity</source>
+        <target>Quantité</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">225,226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2159130950882492111" datatype="html">
+        <source>Cancel</source>
+        <target>Annuler</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">235,236</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">352,353</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="995591611832740139" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>ID:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ product._productID }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">247,248</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6478610550953438010" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Categorie:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ product._productCategory }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">248,249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4323867187347564043" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Prix:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ product._prouctPrice }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">249,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8242719342464644645" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Quantité:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ product._productQuantity }}"/> <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span *ngIf=&quot;product._productQuantity &lt;= lowStockThreshold &amp;&amp; product._productQuantity &gt; 0&quot; 
+                class=&quot;stock-warning&quot;&gt;"/>(Low Stock!)<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="START_TAG_SPAN_1" ctype="x-span_1" equiv-text="&lt;span *ngIf=&quot;product._productQuantity === 0&quot; class=&quot;stock-warning&quot;&gt;"/>(Out of Stock!)<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">252,257</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7585826646011739428" datatype="html">
+        <source>Edit</source>
+        <target>Modifier</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">259,260</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">367,368</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6660925946511264619" datatype="html">
+        <source> Delete </source>
+        <target> Supprimer </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">263,264</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">371</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6362392309535777035" datatype="html">
+        <source>Users Management</source>
+        <target>Gestion Des Utilisateurs</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">272,274</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3744655405604733593" datatype="html">
+        <source> Add New User </source>
+        <target> Ajouter Un Nouveau Utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">282,283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6028371114637047813" datatype="html">
+        <source>First Name</source>
+        <target>Prénom</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">292,293</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4407559560004943843" datatype="html">
+        <source>Last Name</source>
+        <target>Nom</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">296,297</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5248717555542428023" datatype="html">
+        <source>Username</source>
+        <target>Nom D'Utilisateur</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">303,304</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/signin/signin.component.html</context>
           <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1431416938026210429" datatype="html">
-        <source>Mot De Passe</source>
+        <source>Password</source>
+        <target>Mot De Passe</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">307,308</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/signin/signin.component.html</context>
           <context context-type="linenumber">17,18</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5991260550525486000" datatype="html">
-        <source>Test des Infos correctes:</source>
+      <trans-unit id="4145496584631696119" datatype="html">
+        <source>Role</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
-          <context context-type="linenumber">34,35</context>
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">323,324</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6351828449352243731" datatype="html">
-        <source>Nom D'Utilisateur: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>test<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      <trans-unit id="6304432362546770951" datatype="html">
+        <source>Address</source>
+        <target>Adresse</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">331,332</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1529148795374604146" datatype="html">
-        <source>Mot De Passe: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>test<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+      <trans-unit id="5568875939225929320" datatype="html">
+        <source>Birth Date</source>
+        <target>Date De Naissance</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/signin/signin.component.html</context>
-          <context context-type="linenumber">36,38</context>
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">337,338</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9156452384668930875" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Nom D'Utilisateur:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ user.username }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">361,362</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4744851323986555208" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Role:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ user.role | titlecase }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">362,363</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1132769345955150127" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Date De Naissance:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ getFormattedBirthDate(user.birthDate) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">363,364</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6922188114475879286" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Adresse:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> <x id="INTERPOLATION" equiv-text="{{ user.address || &apos;Not specified&apos; }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/profile/profile.component.html</context>
+          <context context-type="linenumber">364,365</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6940667349875532018" datatype="html">
+        <source> Vous Avez Déja Un Compte? <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/signin&quot; routerLinkActive=&quot;active&quot;&gt;"/>Authentifiez Vous<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/register/register.component.html</context>
+          <context context-type="linenumber">60,62</context>
         </context-group>
       </trans-unit>
     </body>

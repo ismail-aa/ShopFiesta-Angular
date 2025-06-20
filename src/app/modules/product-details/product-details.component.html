@@ -3,7 +3,7 @@
     ×
   </button>
   
-  <div *ngIf="isLoading" class="loading">Loading product details...</div>
+  <div *ngIf="isLoading" class="loading" i18n>Loading product details...</div>
   
   <div *ngIf="getDisplayProduct() && !isLoading">
     <div class="image-container">
@@ -32,7 +32,7 @@
     </div>
     
     <button class="buy-btn" (click)="onBuy()" [disabled]="isOutOfStock(getDisplayProduct()!)" i18n>
-      {{ isOutOfStock(getDisplayProduct()!) ? 'Out of Stock' : 'Buy Now' }}
+      {{ isOutOfStock(getDisplayProduct()!) ? 'Out of Stock' : 'Add To Cart' }}
     </button>
   </div>
 </div>
